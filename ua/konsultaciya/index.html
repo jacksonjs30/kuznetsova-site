@@ -308,6 +308,12 @@ body,body *{font-variant-numeric:lining-nums!important}
 .mnav-sub a .svg{width:15px;height:15px;color:var(--champ)}
 .card-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .card-btns .btn{margin-top:0}
+
+/* без тёмной подсветки при нажатии на телефоне и без выделения текста в шапке */
+html{-webkit-tap-highlight-color:transparent}
+.logo,.nav,.dd-b,.lang,.soc{-webkit-user-select:none;user-select:none}
+.logo{transition:opacity .2s}.logo:active{opacity:.7}
+:focus:not(:focus-visible){outline:none}
 /* ===== Страница «Особиста консультація» ===== */
 .k-hero h1{font-size:clamp(44px,5.6vw,84px)}
 .k-hero .btn .svg{width:18px;height:18px}
