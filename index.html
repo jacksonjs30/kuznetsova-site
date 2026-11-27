@@ -173,11 +173,13 @@ p{margin:0}
 .price s{color:var(--mut);font-size:15px;margin-right:8px}
 
 /* онлайн мастер-группа: фото на фоне, залитое черешней */
-.group{background:#240010;min-height:620px;display:flex;align-items:center}
-.group::before{content:"";position:absolute;inset:0;background:url(img/kate-laptop.jpg) 78% 30%/cover no-repeat;filter:grayscale(1) contrast(1.05);opacity:.3;mix-blend-mode:luminosity}
-.group::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#240010 0%,rgba(36,0,16,.95) 36%,rgba(52,6,26,.72) 64%,rgba(70,12,36,.58) 100%),radial-gradient(40% 60% at 85% 20%,rgba(217,188,142,.18),transparent 70%)}
-.group .wrap{width:100%}
+.group{background:#240010;overflow:hidden}
+.group::before{content:"";position:absolute;inset:0;background:url(img/group-bg.jpg) 50% 45%/cover no-repeat;filter:saturate(.55) brightness(.85)}
+.group::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(36,0,16,.95) 0%,rgba(36,0,16,.88) 42%,rgba(46,4,22,.66) 72%,rgba(56,8,28,.5) 100%),linear-gradient(180deg,rgba(36,0,16,.55) 0%,transparent 30%,transparent 70%,rgba(36,0,16,.6) 100%)}
+.group .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,90px);align-items:center}
 .group .gtxt{max-width:600px}
+.group .pic{max-width:440px}
+.group .photo img{object-position:60% 40%}
 .free{display:inline-block;padding:7px 16px;border-radius:999px;border:1px solid rgba(217,188,142,.45);color:var(--champ);font-size:14px;font-weight:600;margin-bottom:22px}
 .gfacts,.rfacts{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .gfacts{color:var(--ivmut)}
@@ -262,7 +264,8 @@ details p{color:var(--mut);padding:0 0 24px;max-width:640px}
 .pillars{grid-template-columns:minmax(0,1fr)}.goal{grid-template-columns:minmax(0,1fr)}
 .about .wrap,.first .wrap,.faq .wrap,.quote .wrap,.know .wrap,.retreat .wrap{grid-template-columns:minmax(0,1fr)}
 .about .pic{position:relative;top:0}.collage{max-width:520px}.branch{opacity:.3}
-.group::after{background:linear-gradient(180deg,rgba(36,0,16,.78) 0%,rgba(36,0,16,.9) 50%,rgba(36,0,16,.96) 100%)}.group::before{background-position:72% 20%;opacity:.34}}
+.group .wrap{grid-template-columns:minmax(0,1fr)}.group .pic{justify-self:center;max-width:400px;padding:0 0 20px 20px}.group .frame{inset:20px 20px 0 0;transform:translate(-20px,0)}
+.group::before{background-position:20% 30%}.group::after{background:linear-gradient(180deg,rgba(36,0,16,.88) 0%,rgba(36,0,16,.8) 50%,rgba(36,0,16,.9) 100%)}}
 @media(max-width:720px){.hero{border-radius:0 0 50% 50%/0 0 40px 40px}.end{border-radius:50% 50% 0 0/40px 40px 0 0}
 .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"name" "pic" "text";row-gap:36px}
 .pic{justify-self:center;max-width:400px}.hero .pic{padding:0 0 20px 20px;max-width:400px}.hero .frame{inset:20px 20px 0 0;transform:translate(-20px,0)}
@@ -456,6 +459,10 @@ body,body *{font-variant-numeric:lining-nums!important}
       </ul>
       <div class="gprice"><b>200€</b><span>в месяц</span></div>
       <div class="cta"><button class="btn champ" type="button" data-book="Онлайн мастер-группа">Оставить запрос на участие</button></div>
+    </div>
+    <div class="pic">
+      <div class="frame"></div>
+      <div class="photo"><img src="img/kate-laptop.jpg" alt="Екатерина Кузнецова ведёт онлайн мастер-группу" width="1050" height="1400" loading="lazy"></div>
     </div>
   </div>
 </section>
