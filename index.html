@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="ru" href="https://kuznetsova.mikalab.online/">
 <link rel="alternate" hreflang="uk" href="https://kuznetsova.mikalab.online/ua/">
 <link rel="alternate" hreflang="x-default" href="https://kuznetsova.mikalab.online/">
-<script>try{if(!localStorage.getItem('kk-lang')){var L=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(x){return String(x).toLowerCase()});var u=L.findIndex(function(x){return x.indexOf('uk')===0}),r=L.findIndex(function(x){return x.indexOf('ru')===0});if(u>-1&&(r<0||u<r))location.replace('ua/index.html'+location.hash)}}catch(e){}</script>
+<script>try{var s=null;try{s=localStorage.getItem('kk-lang')}catch(e){}var p=String((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();if(s==='uk'||(!s&&p.indexOf('uk')===0))location.replace('ua/'+location.hash)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -282,7 +282,7 @@ details p{color:var(--mut);padding:0 0 24px;max-width:640px}
     <nav class="nav" aria-label="Меню">
       <a href="#about">Обо мне</a><a href="#way">Подход</a><a href="#services">Услуги</a><a href="#group">Мастер-группа</a><a href="#retreat">Ретриты</a><a href="#faq">Вопросы</a>
     </nav>
-    <div class="lang" aria-label="Язык"><a href="#top" hreflang="ru" data-lang="ru" aria-current="true">RU</a><a href="ua/index.html" hreflang="uk" data-lang="uk">UA</a></div>
+    <div class="lang" aria-label="Язык"><a href="#top" hreflang="ru" data-lang="ru" aria-current="true">RU</a><a href="ua/" hreflang="uk" data-lang="uk">UA</a></div>
     <div class="soc">
       <a href="https://ig.me/m/laskava_kate" target="_blank" rel="noopener" aria-label="Instagram"><svg class="svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#b-instagram"/></svg></a>
       <a href="https://wa.me/380503583550" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#b-whatsapp"/></svg></a>
