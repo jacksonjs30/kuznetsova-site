@@ -278,6 +278,18 @@ details p{color:var(--mut);padding:0 0 24px;max-width:640px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 /* Playfair: полноростовые цифры везде (иначе 2013 и 220 выглядят мелкими рядом с €) */
 body,body *{font-variant-numeric:lining-nums!important}
+
+/* Плавное появление при прокрутке: мягко, один раз, без рывков. Отключается, если в системе выбрано «уменьшить движение» */
+@media (prefers-reduced-motion:no-preference){
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s cubic-bezier(.22,.61,.36,1) var(--d,0s),transform 1.15s cubic-bezier(.22,.61,.36,1) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes soft{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.hero-name>*,.hero-text>*{animation:rise 1s cubic-bezier(.22,.61,.36,1) both}
+.hero .pic{animation:soft 1.3s cubic-bezier(.22,.61,.36,1) .15s both}
+.hero-name>:nth-child(2){animation-delay:.08s}.hero-name>:nth-child(3){animation-delay:.18s}
+.hero-text>:nth-child(1){animation-delay:.3s}.hero-text>:nth-child(2){animation-delay:.42s}.hero-text>:nth-child(3){animation-delay:.54s}
+}
 </style>
 </head>
 <body>
@@ -611,6 +623,25 @@ body,body *{font-variant-numeric:lining-nums!important}
   burger.addEventListener('click', () => menu(!mnav.classList.contains('on')));
   document.querySelectorAll('[data-lang]').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('kk-lang', a.dataset.lang); } catch (e) {} }));
   mnav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu(false)));
+
+  // плавное появление блоков при прокрутке
+  (() => {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const sel = '.band h2,.band .lead,.band .pic,.collage,.quotes li,.creds>li,.pill,.goal,.card,.gfacts li,.rfacts li,.gprice,.band .cta,.free,.steps li,.rev,.faq details,.quote blockquote,.quote cite,.msg';
+    const io = new IntersectionObserver((list) => list.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const el = en.target; io.unobserve(el); el.classList.add('in');
+      const d = parseFloat(el.style.getPropertyValue('--d')) || 0;
+      setTimeout(() => { el.classList.remove('rv', 'in'); el.style.removeProperty('--d'); }, 1300 + d * 1000);
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll(sel).forEach((el) => {
+      if (el.closest('.hero') || (el.parentElement && el.parentElement.closest(sel))) return;
+      if (el.getBoundingClientRect().top < innerHeight * 0.9) return;
+      const sibs = [...el.parentElement.children].filter((c) => c.matches(sel));
+      el.style.setProperty('--d', (Math.min(sibs.indexOf(el), 5) * 0.09).toFixed(2) + 's');
+      el.classList.add('rv'); io.observe(el);
+    });
+  })();
 }
 </script>
 </body>
