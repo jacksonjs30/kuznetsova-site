@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Екатерина Кузнецова</title>
-<meta name="description" content="Екатерина Кузнецова, дипломированный психолог и трансформационный коуч. Личные и партнёрские консультации, системные семейные расстановки, медитации и мастер-группа. Онлайн на русском и украинском.">
+<meta name="description" content="Екатерина Кузнецова, дипломированный психолог и трансформационный коуч. Личные и партнёрские консультации, системные семейные расстановки, медитации, мастер-группа и ретриты. Онлайн из любой точки мира.">
+<link rel="canonical" href="https://kuznetsova.mikalab.online/">
+<link rel="alternate" hreflang="ru" href="https://kuznetsova.mikalab.online/">
+<link rel="alternate" hreflang="uk" href="https://kuznetsova.mikalab.online/ua/">
+<link rel="alternate" hreflang="x-default" href="https://kuznetsova.mikalab.online/">
+<script>try{if(!localStorage.getItem('kk-lang')){var L=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(x){return String(x).toLowerCase()});var u=L.findIndex(function(x){return x.indexOf('uk')===0}),r=L.findIndex(function(x){return x.indexOf('ru')===0});if(u>-1&&(r<0||u<r))location.replace('ua/index.html'+location.hash)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -69,7 +74,10 @@ p{margin:0}
 /* шапка */
 .hdr{position:sticky;top:0;z-index:50;background:rgba(36,0,16,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(217,188,142,.16);color:var(--ivory)}
 .hdr .wrap{display:flex;align-items:center;gap:18px;height:74px}
-.logo{font:500 25px/1 var(--serif);text-decoration:none;white-space:nowrap;color:var(--ivory)}
+.logo{display:flex;flex-direction:column;font:500 20px/1.02 var(--serif);letter-spacing:.02em;text-decoration:none;white-space:nowrap;color:var(--ivory);padding-right:18px;border-right:1px solid rgba(217,188,142,.25)}
+.lang{display:flex;padding:3px;border-radius:999px;border:1px solid rgba(217,188,142,.28)}
+.lang a{display:grid;place-items:center;min-width:34px;height:30px;padding:0 8px;border-radius:999px;font:600 12px/1 var(--sans);letter-spacing:.04em;color:var(--ivmut);text-decoration:none}
+.lang a[aria-current]{background:linear-gradient(180deg,#EED9BA,#CFAE7E);color:#240010}
 .nav{display:flex;gap:2px;margin:0 auto}
 .nav a{padding:10px 11px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--ivmut);white-space:nowrap;transition:color .2s}
 .nav a:hover{color:var(--champ)}
@@ -239,7 +247,7 @@ details p{color:var(--mut);padding:0 0 24px;max-width:640px}
 .box .copied{font-size:13px;color:var(--wine);margin-top:12px;min-height:18px}
 
 /* адаптив */
-@media(max-width:1220px){.nav{display:none}.hdr .btn{display:none}.burger{display:grid}.soc{margin-left:auto}
+@media(max-width:1260px){.nav{display:none}.hdr .btn{display:none}.burger{display:grid}.lang{margin-left:auto}
 .mnav{display:block;position:fixed;inset:74px 0 0;z-index:49;background:#240010;color:var(--ivory);padding:16px max(24px,4vw) 40px;overflow:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .mnav.on{opacity:1;visibility:visible}
 .mnav a{display:block;padding:18px 0;border-bottom:1px solid rgba(217,188,142,.18);font:500 28px/1.2 var(--serif);text-decoration:none}
@@ -256,8 +264,8 @@ details p{color:var(--mut);padding:0 0 24px;max-width:640px}
 .svc,.revs{grid-template-columns:minmax(0,1fr)}.card.main{grid-column:auto;grid-template-columns:minmax(0,1fr)}
 .creds,.goal ul{grid-template-columns:minmax(0,1fr)}.cta .btn{width:100%}
 .rev{aspect-ratio:auto;min-height:150px}.collage{padding:0 0 50px 40px}.collage .frame{inset:-12px -12px 62px 52px}
-.logo{font-size:20px}.soc a{width:36px;height:36px}.hdr .wrap{gap:10px}.quote blockquote::before{font-size:120px}}
-@media(max-width:380px){.soc{gap:5px}.soc a{width:33px;height:33px}.logo{font-size:18px}}
+.logo{font-size:17px;padding-right:0;border-right:0}.soc{gap:6px}.soc a{width:34px;height:34px}.hdr .wrap{gap:8px;padding:0 14px}.lang a{min-width:30px;height:28px;padding:0 6px}.quote blockquote::before{font-size:120px}}
+@media(max-width:380px){.soc{gap:4px}.soc a{width:31px;height:31px}.logo{font-size:15px}.lang a{min-width:26px;padding:0 4px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -266,10 +274,11 @@ details p{color:var(--mut);padding:0 0 24px;max-width:640px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="branch" viewBox="0 0 200 320"><path d="M104 316C95 250 110 172 98 92C94 62 96 36 101 8"/><g><path d="M0 0C14-12 38-12 54 0C38 12 14 12 0 0Z" transform="translate(101 270) rotate(-32)"/><path d="M0 0H54" transform="translate(101 270) rotate(-32)"/><path d="M0 0C14-12 38-12 54 0C38 12 14 12 0 0Z" transform="translate(101 236) rotate(212)"/><path d="M0 0H54" transform="translate(101 236) rotate(212)"/><path d="M0 0C12-11 34-11 48 0C34 11 12 11 0 0Z" transform="translate(102 198) rotate(-40)"/><path d="M0 0H48" transform="translate(102 198) rotate(-40)"/><path d="M0 0C12-11 34-11 48 0C34 11 12 11 0 0Z" transform="translate(100 164) rotate(220)"/><path d="M0 0H48" transform="translate(100 164) rotate(220)"/><path d="M0 0C10-9 28-9 40 0C28 9 10 9 0 0Z" transform="translate(98 126) rotate(-46)"/><path d="M0 0H40" transform="translate(98 126) rotate(-46)"/><path d="M0 0C10-9 28-9 40 0C28 9 10 9 0 0Z" transform="translate(97 96) rotate(226)"/><path d="M0 0H40" transform="translate(97 96) rotate(226)"/><path d="M0 0C8-7 22-7 32 0C22 7 8 7 0 0Z" transform="translate(98 64) rotate(-52)"/><path d="M0 0C8-7 22-7 32 0C22 7 8 7 0 0Z" transform="translate(99 42) rotate(232)"/><path d="M101 8C96 16 96 24 101 30C106 24 106 16 101 8Z"/></g></symbol></svg>
 <header class="hdr">
   <div class="wrap">
-    <a class="logo" href="#top">Екатерина Кузнецова</a>
+    <a class="logo" href="#top"><span>Екатерина</span><span>Кузнецова</span></a>
     <nav class="nav" aria-label="Меню">
       <a href="#about">Обо мне</a><a href="#way">Подход</a><a href="#services">Услуги</a><a href="#group">Мастер-группа</a><a href="#retreat">Ретриты</a><a href="#faq">Вопросы</a>
     </nav>
+    <div class="lang" aria-label="Язык"><a href="#top" hreflang="ru" data-lang="ru" aria-current="true">RU</a><a href="ua/index.html" hreflang="uk" data-lang="uk">UA</a></div>
     <div class="soc">
       <a href="https://ig.me/m/laskava_kate" target="_blank" rel="noopener" aria-label="Instagram"><svg class="svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#b-instagram"/></svg></a>
       <a href="https://wa.me/380503583550" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#b-whatsapp"/></svg></a>
@@ -298,7 +307,7 @@ details p{color:var(--mut);padding:0 0 24px;max-width:640px}
       <div class="tag"><b>Онлайн-консультации</b>из любой точки мира</div>
     </div>
     <div class="hero-text">
-      <p class="lead">Помогаю вернуть спокойствие, энергию и опору внутри себя. Соединяю методы психологии и духовные практики: мы работаем не только с мыслями, но и с состояниями, чувствами и ощущениями.</p>
+      <p class="lead">Помогаю вернуть спокойствие, энергию и опору внутри себя. Соединяю методы психологии и духовные практики: мы работаем не только с мыслями, но и с состояниями, чувствами и эмоциями.</p>
       <div class="cta">
         <button class="btn champ" type="button" data-book="Бесплатная консультация">Бесплатная консультация <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
         <a class="btn line" href="#services">Услуги и цены</a>
@@ -343,7 +352,7 @@ details p{color:var(--mut);padding:0 0 24px;max-width:640px}
       <h2>Меня зовут Екатерина</h2>
       <p class="lead">Я не буду вас «лечить» или советовать «просто отдохнуть». Я создаю безопасное пространство, где можно выдохнуть, быть собой и найти свою опору.</p>
       <p style="margin-top:26px">С 2013 года я занимаюсь медитативными практиками и психологией. У меня <strong>диплом психолога МАУП</strong>, а в 2017 году я училась у Прашантама, ученика Ошо, и получила <strong>духовное имя Дева Дамини</strong>.</p>
-      <p>Мой подход интегративный: я соединяю академические методы психологии и духовные знания. Поэтому работа идёт сразу на нескольких уровнях: мысли и убеждения, чувства и состояние, тело и ощущения, семейная система.</p>
+      <p>Мой подход интегративный: я соединяю академические методы психологии и духовные знания. Поэтому работа идёт сразу на нескольких уровнях: мысли и убеждения, чувства и состояние, тело и эмоции, семейная система.</p>
       <ul class="creds">
         <li><span class="ic"><svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span><div><b>Диплом психолога</b><span>МАУП, специальность «Психология»</span></div></li>
         <li><span class="ic"><svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-sun"/></svg></span><div><b>В практиках с 2013 года</b><span>медитации и психология</span></div></li>
@@ -584,6 +593,7 @@ details p{color:var(--mut);padding:0 0 24px;max-width:640px}
   const mnav = document.querySelector('.mnav');
   function menu(on) { mnav.classList.toggle('on', on); burger.setAttribute('aria-expanded', on ? 'true' : 'false'); }
   burger.addEventListener('click', () => menu(!mnav.classList.contains('on')));
+  document.querySelectorAll('[data-lang]').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('kk-lang', a.dataset.lang); } catch (e) {} }));
   mnav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu(false)));
 }
 </script>
