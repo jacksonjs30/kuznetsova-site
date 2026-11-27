@@ -80,7 +80,8 @@ if grep -q "ssl_certificate" "$CONF" 2>/dev/null; then
 else
   command -v certbot >/dev/null || { apt-get update -qq >/dev/null 2>&1; apt-get install -y -qq certbot python3-certbot-nginx >/dev/null 2>&1; }
   command -v certbot >/dev/null || stop "certbot не установлен и не поставился (http-версия уже работает: http://$D)"
-  ARGS="--non-interactive --agree-tos --keep-until-expiring --redirect"
+  # своё имя сертификата и тип ключа: чтобы certbot не трогал сертификат для IP сервера
+  ARGS="--non-interactive --agree-tos --keep-until-expiring --redirect --cert-name $D --key-type ecdsa"
   certbot --nginx -d "$D" $ARGS >/tmp/kuznetsova-certbot.log 2>&1 || \
   certbot --nginx -d "$D" $ARGS --register-unsafely-without-email >>/tmp/kuznetsova-certbot.log 2>&1 || \
   { tail -15 /tmp/kuznetsova-certbot.log; stop "сертификат не выдался, пришли этот вывод (http-версия уже работает: http://$D)"; }
