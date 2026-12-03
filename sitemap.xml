@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://kuznetsova.mikalab.online/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kuznetsova.mikalab.online/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://kuznetsova.mikalab.online/ua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kuznetsova.mikalab.online/"/>
+  </url>
+  <url>
+    <loc>https://kuznetsova.mikalab.online/ua/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kuznetsova.mikalab.online/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://kuznetsova.mikalab.online/ua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kuznetsova.mikalab.online/"/>
+  </url>
+  <url>
+    <loc>https://kuznetsova.mikalab.online/konsultaciya/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kuznetsova.mikalab.online/konsultaciya/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://kuznetsova.mikalab.online/ua/konsultaciya/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kuznetsova.mikalab.online/konsultaciya/"/>
+  </url>
+  <url>
+    <loc>https://kuznetsova.mikalab.online/ua/konsultaciya/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kuznetsova.mikalab.online/konsultaciya/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://kuznetsova.mikalab.online/ua/konsultaciya/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kuznetsova.mikalab.online/konsultaciya/"/>
+  </url>
+</urlset>

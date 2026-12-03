@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /deploy/
+
+Sitemap: https://kuznetsova.mikalab.online/sitemap.xml
