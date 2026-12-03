@@ -3,7 +3,7 @@
 # Запуск под root:  bash /opt/install-kuznetsova.sh
 # Повторный запуск безопасен: уже сделанные шаги пропускаются.
 
-D="${1:-kuznetsova.mikalab.online}"
+D="${1:-psykate.com.ua}"
 REPO="https://github.com/jacksonjs30/kuznetsova-site.git"
 WEB="/opt/kuznetsova-site"
 CONF="/etc/nginx/sites-available/$D"
@@ -41,8 +41,8 @@ IP=$(curl -4 -s --max-time 6 ifconfig.me)
 DNSIP=$(getent ahostsv4 "$D" 2>/dev/null | awk '{print $1; exit}')
 if [ -z "$DNSIP" ]; then
   echo "Поддомен ещё не виден в интернете."
-  echo "Добавь в Namecheap → mikalab.online → Advanced DNS запись:"
-  echo "   Type: A Record   Host: kuznetsova   Value: ${IP:-IP_СЕРВЕРА}   TTL: Automatic"
+  echo "Добавь в DNS домена запись:"
+  echo "   Тип: A   Имя: @   Значение: ${IP:-IP_СЕРВЕРА}"
   stop "подожди 10-30 минут и запусти ещё раз: bash /opt/install-kuznetsova.sh"
 fi
 [ "$DNSIP" = "$IP" ] && ok "$D → $DNSIP (это этот сервер)" || warn "$D смотрит на $DNSIP, а сервер - $IP"
