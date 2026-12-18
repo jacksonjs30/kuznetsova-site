@@ -8,3 +8,9 @@
 Первая установка на сервер: deploy/install.sh
 Перенос со старого адреса kuznetsova.mikalab.online на psykate.com.ua: deploy/new-domain.sh
 Обновление на сервере: kuznetsova-update
+
+## Страницы услуг
+
+Пары, расстановки, выгорание, мастер-группа, ретрит, наставничество (русская и украинская версии).
+Тексты лежат в deploy/pages/texts_ru.py и texts_uk.py. После правки: `python3 deploy/pages/build.py`.
+Скрипт также обновляет меню и подвал на всех страницах и sitemap.xml. Цены на этих страницах не пишем.
