@@ -4,7 +4,7 @@
 Запуск из папки сайта:  python3 deploy/pages/build.py
 Тексты:   deploy/pages/texts_ru.py и texts_uk.py
 Шаблон:   konsultaciya/index.html и ua/konsultaciya/index.html (шапка, стили, окно записи)
-Делает:   12 страниц, меню и ссылки на старых 4 страницах, sitemap.xml.
+Делает:   12 страниц, меню и ссылки на старых 4 страницах, sitemap.xml, затем speed.py.
 Повторный запуск безопасен.
 """
 import html, json, os, re, sys
@@ -288,4 +288,5 @@ def sitemap():
 for lang in ('ru', 'uk'): old_pages(lang)
 for lang in ('ru', 'uk'): build(lang)
 sitemap()
+import speed; speed.run()  # лёгкие картинки и шрифты (deploy/pages/speed.py)
 print('готово')
