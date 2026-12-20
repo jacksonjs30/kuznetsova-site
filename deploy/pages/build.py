@@ -84,6 +84,9 @@ def common(t, l, cur, up):
     t = re.sub(r'(<div class="mnav-sub">).*?(</div>)', lambda m: m[1] + menu(l, cur, up) + m[2], t, count=1, flags=re.S)
     t = re.sub(r'\s*<nav class="fnav".*?</nav>', '', t, flags=re.S)
     t = one(t, '<footer class="ftr">\n  <div class="wrap">', f'<footer class="ftr">\n  <div class="wrap">\n    <nav class="fnav" aria-label="{l["services"]}">{menu(l, cur, up, False)}</nav>')
+    # превью ссылки: снимок главного экрана этой страницы (deploy/pages/og.py)
+    t, n = re.subn(r'(<meta property="og:image" content=")[^"]*', lambda m: f'{m[1]}{SITE}og/{"ua" if l["pre"] else "ru"}-{cur or "glavnaya"}.jpg', t)
+    assert n == 1, n
     i = t.find(MARK)
     if i > 0: t = t[:i] + t[t.find('</style>', i):]
     return one(t, '</style>', CSS + '</style>')
