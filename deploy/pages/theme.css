@@ -90,7 +90,7 @@ h2::after{width:74px;height:10px;margin-top:18px;background:url("data:image/svg+
 .end,.end.dark{background:var(--deep);border-radius:0}
 .end .btn,.end .msg a:hover{background:#fff;color:var(--deep)}
 .msg a{border-color:rgba(255,255,255,.35);color:#fff}
-.ftr{background:var(--main)}
+.ftr{background:#46291B}
 .ftr .btn.champ,.b-cta .btn.champ,.b-cta .btn{background:#fff;color:var(--deep)}
 .ftr .btn.champ:hover{box-shadow:none}
 .ftr .flm{color:#fff}.f-col>b{letter-spacing:.04em;text-transform:none;font-size:15px}
@@ -98,7 +98,7 @@ h2::after{width:74px;height:10px;margin-top:18px;background:url("data:image/svg+
 .askbar a{background:rgba(255,255,255,.14)}
 
 .end h2::after,.end.dark h2::after{filter:brightness(0) invert(1)}
-.end.dark{border-bottom:0}.ftr .wrap{border-top:1px solid rgba(255,255,255,.2)}
+.end.dark{border-bottom:0}.ftr .wrap{border-top:0}
 .f-ig,.ftr .soc a,.askcard a,.f-end{border-color:rgba(255,255,255,.28)}.f-ig{background:rgba(255,255,255,.07)}
 
 /* блог */
