@@ -18,12 +18,35 @@ FOOT = {
 }
 MONTHS = {'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(),
           'uk': 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня'.split()}
+# первый экран блога: с чем человек пришёл -> статья, короткое название
+START = {
+ 'ru': ('С чем вы сегодня?', [('Отдыхала, а сил всё равно нет', 'emocionalnoe-vygoranie', 'Эмоциональное выгорание'),
+   ('Звонит мама, и я снова оправдываюсь', 'separaciya-ot-roditelej', 'Сепарация от родителей'),
+   ('Живём рядом, как соседи', 'krizis-v-otnosheniyah', 'Кризис в отношениях')]),
+ 'uk': ('З чим ви сьогодні?', [('Відпочивала, а сил усе одно немає', 'emocionalnoe-vygoranie', 'Емоційне вигорання'),
+   ('Телефонує мама, і я знову виправдовуюся', 'separaciya-ot-roditelej', 'Сепарація від батьків'),
+   ('Живемо поруч, як сусіди', 'krizis-v-otnosheniyah', 'Криза у стосунках')]),
+}
 CSS = '''/* блог (deploy/pages/blog.py) */
 .b-hero .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
 .b-hero h1{font-size:clamp(34px,4.3vw,60px);line-height:1.06}
 .b-hero .pic{max-width:360px}
 
 .b-list-hero h1{font-size:clamp(40px,5.4vw,76px)}
+.b-list-hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.b-list-hero .pic{max-width:none}
+.b-hero .wrap{padding-bottom:clamp(36px,4vw,56px)}
+.b-hero+.band{padding-top:clamp(36px,4vw,56px)}
+@media(min-width:901px){.b-hero .pic{align-self:stretch}.b-hero .photo{height:100%;min-height:430px;aspect-ratio:auto}.b-hero .photo img{height:100%;object-fit:cover}.b-hero .hero-name{padding-top:0}}
+.b-list-hero .lead{text-wrap:pretty}
+.b-start{margin-top:34px}
+.b-start>b{display:block;font:500 24px/1.2 var(--serif);color:var(--head);margin-bottom:14px}
+.b-start a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 18px;padding:15px 24px;border-radius:20px;background:#fff;box-shadow:var(--shadow);color:var(--ink);text-decoration:none;transition:transform .3s}
+.b-start a+a{margin-top:10px}
+.b-start a:hover{transform:translateX(4px)}
+.b-start a span{font:500 19px/1.3 var(--serif);color:var(--head)}
+.b-start a small{grid-row:2;font-size:14.5px;color:var(--mut)}
+.b-start .svg{grid-column:2;grid-row:1/3;width:20px;height:20px;color:var(--main)}
 .b-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:26px;font-size:15px;color:var(--ivmut)}
 .b-meta b{color:var(--champ);font-weight:600}
 .kicker a{color:inherit;text-decoration:none}.kicker a:hover{text-decoration:underline;text-underline-offset:5px}
@@ -81,7 +104,7 @@ CSS = '''/* блог (deploy/pages/blog.py) */
 .askcard a{display:grid;justify-items:center;gap:6px;padding:11px 2px 9px;border-radius:14px;border:1px solid rgba(216,160,132,.32);color:var(--ivory);text-decoration:none;font-size:12px;line-height:1.2;transition:background .25s,border-color .25s}
 .askcard a:hover{background:rgba(216,160,132,.16);border-color:var(--champ)}
 .askcard .svg{width:22px;height:22px;color:var(--champ)}}
-@media(max-width:900px){.b-hero .wrap{grid-template-columns:minmax(0,1fr)}.b-hero .pic{display:none}.b-hero .wrap{gap:0}.b-list-hero .lead{margin-top:18px}}
+@media(max-width:900px){.b-hero .wrap,.b-list-hero .wrap{grid-template-columns:minmax(0,1fr)}.b-hero .pic{display:none}.b-hero .wrap{gap:0}.b-list-hero .lead{margin-top:18px}}
 @media(max-width:1020px){.b-card{grid-column:span 3}}
 @media(max-width:720px){.b-card{grid-column:1/-1;padding:26px 24px}.b-topic+.b-topic{margin-top:54px}.b-short,.b-cta{padding:24px 22px}.b-txt{font-size:17px}.b-cta .btn{width:100%}}
 '''
@@ -150,13 +173,13 @@ def article_body(B, lang, l, art):
     </div>
     <div class="hero-text">
       <div class="b-meta"><span><b>{b["author"]}</b>, {b["role"]}</span><time datetime="{art["date"]}">{day(lang, art["date"])}</time><span>{minutes(B, a)} {b["minutes"]}</span></div>
+      <div class="b-short"><b>{b["short"]}</b>{a["short"]}</div>
     </div>
   </div>
 </section>
 
 <article class="band light b-art">
   <div class="wrap">
-    <div class="b-short"><b>{b["short"]}</b>{a["short"]}</div>
     <aside class="b-side">
       <nav class="b-toc" aria-label="{b["toc"]}"><b>{b["toc"]}</b>{toc}</nav>
       {B.ask_card(lang, "blog/" + art["slug"])}
@@ -203,6 +226,7 @@ def list_body(B, lang, l):
         a = BY[s][lang]
         return f'      <a class="b-card" href="{s}/"><h3>{a["h1"]}</h3><p>{a["card"]}</p><span class="k-more"><span>{b["read"]} {B.ic("i-arrow-right")}</span><small>{minutes(B, a)} {b["minutes"]}</small></span></a>'
     tags = ''.join(f'<a href="#t{i + 1}">{n[lang]}</a>' for i, (_, n, _) in enumerate(TOPICS))
+    start = ''.join(f'<a href="{s}/"><span>{q}</span><small>{n}</small>{B.ic("i-arrow-right")}</a>' for q, s, n in START[lang][1])
     groups = nl.join(f'''    <section class="b-topic" id="t{i + 1}">
       <h2>{B.ic(icon)}{n[lang]}</h2>
       <div class="b-list">
@@ -223,6 +247,7 @@ def list_body(B, lang, l):
     <div class="hero-text">
       <p class="lead">{b["lead"]}</p>
       <nav class="b-tags" aria-label="{b["topics"]}">{tags}</nav>
+      <div class="b-start"><b>{START[lang][0]}</b>{start}</div>
     </div>
   </div>
 </section>
