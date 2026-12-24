@@ -23,9 +23,10 @@ FONT_LINKS = re.compile(r'<link rel="preconnect" href="https://fonts\.googleapis
                         r'<link rel="preconnect" href="https://fonts\.gstatic\.com" crossorigin>\s*'
                         r'<link href="https://fonts\.googleapis\.com/css2\?[^"]*" rel="stylesheet">')
 FONT_BLOCK = re.compile(re.escape(FONT_MARK) + r'.*?' + re.escape('<!-- /шрифты -->'), re.S)
-# Файлы с кириллицей, которые нужны первому экрану: Playfair (заголовки) и Manrope (текст)
-PRELOAD = ('https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTjYgEM86xRbPQ.woff2',
+# Файлы с кириллицей, которые нужны первому экрану: Lora (заголовки) и Manrope (текст)
+PRELOAD = ('https://fonts.gstatic.com/s/lora/v37/0QI6MX1D_JOuGQbT0gvTJPa787wsuxJFkq18ndeYxZ2JTg.woff2',
            'https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggOxSvfedN62Zw.woff2')
+THEME = ''  # блок оформления, передаёт build.py
 FONTS_CSS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts.css')
 
 
@@ -97,6 +98,8 @@ def page(path):
     else:
         t, n = FONT_LINKS.subn(lambda m: blk, t, count=1)
         assert n == 1, path
+    if THEME:
+        t = re.sub(r'<!--theme-->.*?<!--/theme-->\n?', '', t, flags=re.S).replace('</head>', THEME + '</head>', 1)
     if t != t0:
         open(path, 'w', encoding='utf-8').write(t)
     return t != t0

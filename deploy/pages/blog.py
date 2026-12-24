@@ -49,12 +49,9 @@ CSS = '''/* блог (deploy/pages/blog.py) */
 .b-cta{margin-top:38px;padding:28px 30px;border-radius:24px;background:var(--dark);color:var(--ivory);display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
 .b-cta p{margin:0;flex:1 1 300px;font:500 21px/1.4 var(--serif)}
 .b-src{margin-top:56px;padding-top:26px;border-top:1px solid var(--line);font-size:15px;line-height:1.6;color:var(--mut)}
-.b-src b{color:var(--head)}
-.b-src ul{margin:10px 0 0;padding-left:18px}.b-src li+li{margin-top:6px}
-.b-src p{margin-top:16px}.b-src a{overflow-wrap:anywhere;text-underline-offset:3px}
 .b-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.b-tags a{padding:11px 20px;border-radius:999px;border:1px solid rgba(217,188,142,.36);color:var(--ivory);text-decoration:none;font-size:15px;transition:background .25s,border-color .25s}
-.b-tags a:hover{background:rgba(217,188,142,.14);border-color:var(--champ)}
+.b-tags a{padding:11px 20px;border-radius:999px;border:1px solid rgba(216,160,132,.36);color:var(--ivory);text-decoration:none;font-size:15px;transition:background .25s,border-color .25s}
+.b-tags a:hover{background:rgba(216,160,132,.14);border-color:var(--champ)}
 .b-topic+.b-topic{margin-top:72px}
 .b-topic{scroll-margin-top:110px}
 .b-topic>h2{display:flex;align-items:center;gap:16px;font-size:clamp(28px,3.2vw,42px)}.b-topic>h2::after{display:none}
@@ -81,8 +78,8 @@ CSS = '''/* блог (deploy/pages/blog.py) */
 .askcard b{display:block;font:500 21px/1.2 var(--serif)}
 .askcard p{margin:8px 0 0;font-size:14.5px;line-height:1.45;color:var(--ivmut)}
 .askcard div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
-.askcard a{display:grid;justify-items:center;gap:6px;padding:11px 2px 9px;border-radius:14px;border:1px solid rgba(217,188,142,.32);color:var(--ivory);text-decoration:none;font-size:12px;line-height:1.2;transition:background .25s,border-color .25s}
-.askcard a:hover{background:rgba(217,188,142,.16);border-color:var(--champ)}
+.askcard a{display:grid;justify-items:center;gap:6px;padding:11px 2px 9px;border-radius:14px;border:1px solid rgba(216,160,132,.32);color:var(--ivory);text-decoration:none;font-size:12px;line-height:1.2;transition:background .25s,border-color .25s}
+.askcard a:hover{background:rgba(216,160,132,.16);border-color:var(--champ)}
 .askcard .svg{width:22px;height:22px;color:var(--champ)}}
 @media(max-width:900px){.b-hero .wrap{grid-template-columns:minmax(0,1fr)}.b-hero .pic{display:none}.b-hero .wrap{gap:0}.b-list-hero .lead{margin-top:18px}}
 @media(max-width:1020px){.b-card{grid-column:span 3}}
@@ -169,7 +166,7 @@ def article_body(B, lang, l, art):
 {J('      ' + block(B, l, a, x) for x in a["body"])}
     </div>
     <div class="rel"><b>{b["svc"]}</b><div>{"".join(f'<a class="k-more" href="{up}{x}/">{B.label(l, x)} {B.ic("i-arrow-right")}</a>' for x in art["services"])}</div></div>
-    <div class="b-src"><b>{b["src"]}</b><ul>{"".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in art["sources"])}</ul><p>{b["care"]}</p></div>
+    <p class="b-src">{b["care"]}</p>
     </div>
   </div>
 </article>
@@ -248,7 +245,7 @@ def schema(B, tpl, l, lang, art=None):
         a = art[lang]; u = f'{url}{art["slug"]}/'; crumbs.append((a['h1'], u))
         node = [{'@type': 'BlogPosting', '@id': u + '#article', 'mainEntityOfPage': u, 'url': u, 'headline': a['h1'], 'description': a['desc'],
                  'image': f'{B.SITE}img/{art["pic"][0]}.jpg', 'inLanguage': lang, 'datePublished': art['date'], 'dateModified': art.get('updated', art['date']),
-                 'author': me, 'publisher': me, 'wordCount': words(B, a), 'about': {'@id': f'{home}{art["services"][0]}/#service'}, 'citation': [x[1] for x in art['sources']]},
+                 'author': me, 'publisher': me, 'wordCount': words(B, a), 'about': {'@id': f'{home}{art["services"][0]}/#service'}},
                 {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': B.plain(t)}} for q, t in a['faq']]}]
     else:
         node = [{'@type': 'Blog', '@id': url + '#blog', 'url': url, 'name': b['title'], 'description': b['desc'], 'inLanguage': lang, 'author': me,

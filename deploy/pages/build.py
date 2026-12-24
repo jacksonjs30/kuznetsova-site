@@ -25,15 +25,15 @@ L = {
    hello='Здравствуйте, Екатерина! Хочу записаться: ', free='Бесплатное знакомство, 30 минут', freebook='Бесплатная консультация', how='Как это проходит',
    tag='психолог и трансформационный коуч', alt='Екатерина Кузнецова, психолог', faq='Частые вопросы', rel='Смотрите также', me='Кто ведёт', more='Подробнее обо мне',
    detail='Подробнее', services='Услуги',
-   creds=[('i-graduation-cap','Диплом психолога','магистр психологии'),('i-sun','В практиках с 2013 года','духовные знания и психология'),
-          ('i-messages-square','Консультации с 2017 года','личные и партнёрские'),('i-network','4 потока мастер-группы','обучение, практики и разборы')],
+   creds=[('i-graduation-cap','Диплом психолога','магистр психологии'),('i-sun','В практиках с 2013 года','психология и духовные знания'),
+          ('i-messages-square','Консультации','лично и в паре'),('i-network','4 потока мастер-группы','лекции, практики и живые разборы')],
    burn='Психолог при выгорании', pair='Психолог для пары онлайн'),
  'uk': dict(T=texts_uk.PAGES, pre='ua/', img='../../img/', name='Катерина Кузнецова', home='Головна', kons='Особиста консультація', med='Медитації',
    hello='Вітаю, Катерино! Хочу записатися: ', free='Безкоштовне знайомство, 30 хвилин', freebook='Безкоштовна консультація', how='Як це проходить',
    tag='психолог і трансформаційний коуч', alt='Катерина Кузнецова, психолог', faq='Часті питання', rel='Дивіться також', me='Хто веде', more='Детальніше про мене',
    detail='Детальніше', services='Послуги',
-   creds=[('i-graduation-cap','Диплом психолога','магістр психології'),('i-sun','У практиках з 2013 року','духовні знання та психологія'),
-          ('i-messages-square','Консультації з 2017 року','особисті та партнерські'),('i-network','4 потоки майстер-групи','навчання, практики та розбори')],
+   creds=[('i-graduation-cap','Диплом психолога','магістр психології'),('i-sun','У практиках з 2013 року','психологія та духовні знання'),
+          ('i-messages-square','Консультації','особисто і в парі'),('i-network','4 потоки майстер-групи','лекції, практики та живі розбори')],
    burn='Психолог при вигоранні', pair='Психолог для пари онлайн'),
 }
 
@@ -45,15 +45,15 @@ CSS = '''/* страницы услуг: ссылки на них и общие 
 .calm .k-more,.sph-c .k-more{margin-top:18px}
 .calm p a:not(.k-more),.p-hero .lead a{color:inherit;text-underline-offset:3px}
 .card-btns{align-items:center}.card-btns .k-more,.cta .k-more{margin-top:0}.cta{align-items:center}
-.ftr{border-top:0;background:radial-gradient(70% 90% at 12% 0,#3A0A1E 0,rgba(58,10,30,0) 70%),#17000A;font-size:15px}
+.ftr{border-top:0;background:radial-gradient(70% 90% at 12% 0,#1C4B4D 0,rgba(28,75,77,0) 70%),#123335;font-size:15px}
 .ftr .wrap{display:grid;grid-template-columns:1.35fr 1fr 1.15fr 1fr;gap:44px 48px;align-items:start;justify-content:stretch;padding-block:76px 30px}
 .f-logo{display:flex;align-items:center;gap:14px;color:var(--ivory);text-decoration:none;font:500 21px/1.15 var(--serif)}
 .f-logo small{display:block;margin-top:6px;font:400 13px/1.35 var(--sans);color:var(--ivmut)}
 .flm{width:52px;height:52px;flex:none}
 .f-me p,.f-go p{margin:20px 0 0;line-height:1.6;max-width:320px}
 .f-go p{margin:0 0 18px}
-.f-ig{display:inline-flex;align-items:center;gap:14px;margin-top:24px;padding:12px 22px 12px 14px;border-radius:18px;border:1px solid rgba(217,188,142,.32);background:rgba(217,188,142,.07);color:var(--ivmut);text-decoration:none;font-size:13px;line-height:1.35;transition:border-color .25s,background .25s}
-.f-ig:hover{border-color:var(--champ);background:rgba(217,188,142,.14)}
+.f-ig{display:inline-flex;align-items:center;gap:14px;margin-top:24px;padding:12px 22px 12px 14px;border-radius:18px;border:1px solid rgba(216,160,132,.32);background:rgba(216,160,132,.07);color:var(--ivmut);text-decoration:none;font-size:13px;line-height:1.35;transition:border-color .25s,background .25s}
+.f-ig:hover{border-color:var(--champ);background:rgba(216,160,132,.14)}
 .f-ig .svg{width:30px;height:30px;color:var(--champ);flex:none}
 .f-ig b{display:block;font-size:16px;font-weight:600;color:var(--ivory)}
 .ftr .soc{margin-top:16px;gap:10px}.ftr .soc a{width:44px;height:44px}.ftr .soc .svg{width:19px;height:19px}
@@ -64,13 +64,13 @@ CSS = '''/* страницы услуг: ссылки на них и общие 
 .f-col .f-all{display:inline-flex;align-items:center;gap:8px;margin-top:6px;color:var(--ivory);font-weight:600}
 .f-all .svg{width:17px;height:17px}
 .f-go .btn{margin-bottom:12px}
-.f-end{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;margin-top:12px;padding-top:24px;border-top:1px solid rgba(217,188,142,.16);font-size:13px}
+.f-end{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;margin-top:12px;padding-top:24px;border-top:1px solid rgba(216,160,132,.16);font-size:13px}
 @media(max-width:1100px){.ftr .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.ftr .wrap{gap:40px 22px;padding-block:56px 26px}.f-me,.f-go{grid-column:1/-1}.f-go p{max-width:none}.f-col>a{padding:9px 0}.f-go .btn{width:100%}}
-.askbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;display:none;align-items:center;gap:8px;padding:7px 8px 7px 18px;border-radius:999px;border:1px solid rgba(217,188,142,.38);background:#2b0415;color:var(--ivory);box-shadow:0 14px 34px -12px rgba(24,0,10,.7);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .35s,visibility .35s}
+.askbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;display:none;align-items:center;gap:8px;padding:7px 8px 7px 18px;border-radius:999px;border:1px solid rgba(216,160,132,.38);background:#1C4B4D;color:var(--ivory);box-shadow:0 14px 34px -12px rgba(16,40,42,.7);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .35s,visibility .35s}
 .askbar.on{transform:none;visibility:visible}
 .askbar p{margin:0 auto 0 0;line-height:1.25;white-space:nowrap}.askbar b{display:block;font:500 17px/1.2 var(--serif)}.askbar p span{font-size:12.5px;color:var(--ivmut)}
-.askbar a{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;background:rgba(217,188,142,.15);color:var(--ivory)}
+.askbar a{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;background:rgba(216,160,132,.15);color:var(--ivory)}
 .askbar a span{display:none}.askbar .svg{width:21px;height:21px}
 @media(max-width:1100px){.askbar{display:flex}}
 @media(max-width:360px){.askbar{gap:5px;padding-left:15px}.askbar a{width:40px;height:40px}.askbar b{font-size:15.5px}.askbar p span{font-size:11.5px}}
@@ -84,11 +84,12 @@ CSS = '''/* страницы услуг: ссылки на них и общие 
 @media(max-width:560px){.rel div{flex-direction:column}.p-hero .btn .svg{display:none}}
 '''
 MARK = '/* страницы услуг:'
+THEME = '<!--theme--><style>' + re.sub(r'\s*\n\s*', '', re.sub(r'/\*.*?\*/', '', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'theme.css'), encoding='utf-8').read(), flags=re.S)) + '</style><!--/theme-->\n'
 FOOT = {
- 'ru': dict(about='Помогаю разобраться в отношениях, деньгах и своём состоянии. Онлайн, на русском и украинском.', ig='Мой Instagram', blog='Блог', all='Все статьи',
-   go='Познакомимся', gop='30 минут онлайн, бесплатно и без обязательств.', me='Обо мне', care='Материалы сайта не заменяют консультацию врача или психотерапевта.'),
- 'uk': dict(about='Допомагаю розібратися у стосунках, грошах і своєму стані. Онлайн, українською та російською.', ig='Мій Instagram', blog='Блог', all='Усі статті',
-   go='Познайомимося', gop='30 хвилин онлайн, безкоштовно і без зобов’язань.', me='Про мене', care='Матеріали сайту не замінюють консультацію лікаря чи психотерапевта.'),
+ 'ru': dict(about='Помогаю услышать себя и выйти из круга, в котором всё повторяется. Онлайн, на русском и украинском.', ig='Мой Instagram', blog='Блог', all='Все статьи',
+   go='Познакомимся?', gop='30 минут онлайн. Просто поговорим, бесплатно и без обязательств.', me='Обо мне', care='Материалы сайта не заменяют консультацию врача или психотерапевта.'),
+ 'uk': dict(about='Допомагаю почути себе і вийти з кола, у якому все повторюється. Онлайн, українською та російською.', ig='Мій Instagram', blog='Блог', all='Усі статті',
+   go='Познайомимося?', gop='30 хвилин онлайн. Просто поговоримо, безкоштовно і без зобов’язань.', me='Про мене', care='Матеріали сайту не замінюють консультацію лікаря чи психотерапевта.'),
 }
 
 def ic(n): return f'<svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#{n}"/></svg>'
@@ -135,9 +136,9 @@ def footer(l, lang, cur, up):
 
 # «Напишите мне»: карточка под содержанием статьи (компьютер) и плашка внизу экрана (телефон, все страницы)
 ASK = {
- 'ru': dict(h='Напишите мне лично', p='Есть вопрос? Задайте его, я отвечу лично.', bar='Напишите мне', small='Отвечу лично',
+ 'ru': dict(h='Напишите мне лично', p='Можно одной фразой, как есть. Отвечу сама.', bar='Напишите мне', small='Отвечу сама',
             hi='Здравствуйте, Екатерина! Хочу задать вопрос.', art='Здравствуйте, Екатерина! У меня вопрос по статье «{}».'),
- 'uk': dict(h='Напишіть мені особисто', p='Маєте запитання? Поставте його, я відповім особисто.', bar='Напишіть мені', small='Відповім особисто',
+ 'uk': dict(h='Напишіть мені особисто', p='Можна однією фразою, як є. Відповім сама.', bar='Напишіть мені', small='Відповім сама',
             hi='Вітаю, Катерино! Хочу поставити запитання.', art='Вітаю, Катерино! Маю запитання щодо статті «{}».'),
 }
 ASK_JS = """<script>
@@ -163,7 +164,8 @@ def ask_bar(lang, cur):
     return f'<!--ask--><aside class="askbar" aria-label="{k["bar"]}" inert><p><b>{k["bar"]}</b><span>{k["small"]}</span></p>{ask_links(lang, cur)}</aside>\n{ASK_JS}<!--/ask-->'
 
 def common(t, l, cur, up):
-    """Меню, подвал и стили: одинаково на всех страницах."""
+    """Меню, подвал и стили: одинаково на всех страницах. Оформление лежит в theme.css, его блок ставит speed.py последним."""
+    t = re.sub(r'<!--theme-->.*?<!--/theme-->\n?', '', t, flags=re.S)
     t = re.sub(r'(<div class="dd-m">)\s*.*?\s*(</div>)', lambda m: m[1] + menu(l, cur, up) + m[2], t, count=1, flags=re.S)
     t = re.sub(r'(<div class="mnav-sub">).*?(</div>)', lambda m: m[1] + menu(l, cur, up) + m[2], t, count=1, flags=re.S)
     # превью ссылки: снимок главного экрана этой страницы (deploy/pages/og.py)
@@ -388,5 +390,5 @@ for lang in ('ru', 'uk'): build(lang)
 for lang in ('ru', 'uk'): blog.build(sys.modules[__name__], lang)
 blog.llms(sys.modules[__name__])
 sitemap()
-import speed; speed.run()  # лёгкие картинки и шрифты (deploy/pages/speed.py)
+import speed; speed.THEME = THEME; speed.run()  # лёгкие картинки и шрифты (deploy/pages/speed.py)
 print('готово')
