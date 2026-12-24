@@ -68,11 +68,42 @@ CSS = '''/* блог (deploy/pages/blog.py) */
 .b-card .k-more{margin-top:auto;padding-top:22px;justify-content:space-between;width:100%}
 .b-card .k-more small{font-size:14px;font-weight:400;color:var(--mut)}
 .b-card .k-more span{display:inline-flex;align-items:center;gap:8px}
+.askcard{display:none}
+@media(min-width:1101px){.b-art{overflow:clip}.b-art .wrap{max-width:1210px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:0 64px}
+.b-short,.b-main{grid-column:2;max-width:780px}
+.b-side{grid-column:1;grid-row:1/span 2;align-self:start;position:sticky;top:104px;display:flex;flex-direction:column;max-height:calc(100vh - 124px)}
+.b-side .b-toc{margin:0;padding:0;min-height:90px;overflow-y:auto;scrollbar-width:thin}
+.b-side .b-toc b{display:block;padding-bottom:12px}
+.b-side .b-toc a{padding:7px 0 7px 14px;border:0;border-left:2px solid var(--line);font-size:14.5px;line-height:1.35;color:var(--mut)}
+.b-side .b-toc a:hover{color:var(--wine)}
+.b-side .b-toc a[aria-current]{border-left-color:var(--gold);color:var(--head);font-weight:600}
+.askcard{display:block;flex:none;margin-top:24px;padding:22px 20px 20px;border-radius:22px;background:var(--dark);color:var(--ivory)}
+.askcard b{display:block;font:500 21px/1.2 var(--serif)}
+.askcard p{margin:8px 0 0;font-size:14.5px;line-height:1.45;color:var(--ivmut)}
+.askcard div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.askcard a{display:grid;justify-items:center;gap:6px;padding:11px 2px 9px;border-radius:14px;border:1px solid rgba(217,188,142,.32);color:var(--ivory);text-decoration:none;font-size:12px;line-height:1.2;transition:background .25s,border-color .25s}
+.askcard a:hover{background:rgba(217,188,142,.16);border-color:var(--champ)}
+.askcard .svg{width:22px;height:22px;color:var(--champ)}}
 @media(max-width:900px){.b-hero .wrap{grid-template-columns:minmax(0,1fr)}.b-hero .pic{display:none}.b-hero .wrap{gap:0}.b-list-hero .lead{margin-top:18px}}
 @media(max-width:1020px){.b-card{grid-column:span 3}}
 @media(max-width:720px){.b-card{grid-column:1/-1;padding:26px 24px}.b-topic+.b-topic{margin-top:54px}.b-short,.b-cta{padding:24px 22px}.b-txt{font-size:17px}.b-cta .btn{width:100%}}
 '''
 
+
+# в боковом содержании подсвечен раздел, который сейчас читают
+SPY = """<script>
+{
+  const links = [...document.querySelectorAll('.b-toc a')], heads = links.map((a) => document.getElementById(a.hash.slice(1)));
+  const box = document.querySelector('.b-toc'); let last = -2;
+  const spy = () => {
+    let k = -1; heads.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * .35) k = i; });
+    if (k === last) return; last = k;
+    links.forEach((a, i) => { if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (k >= 0 && box.scrollHeight > box.clientHeight) box.scrollTop = links[k].offsetTop - box.offsetTop - box.clientHeight / 2;
+  };
+  addEventListener('scroll', spy, { passive: true }); spy();
+}
+</script>"""
 
 def day(lang, iso):
     d = date.fromisoformat(iso)
@@ -129,12 +160,17 @@ def article_body(B, lang, l, art):
 <article class="band light b-art">
   <div class="wrap">
     <div class="b-short"><b>{b["short"]}</b>{a["short"]}</div>
-    <nav class="b-toc" aria-label="{b["toc"]}"><b>{b["toc"]}</b>{toc}</nav>
+    <aside class="b-side">
+      <nav class="b-toc" aria-label="{b["toc"]}"><b>{b["toc"]}</b>{toc}</nav>
+      {B.ask_card(lang, "blog/" + art["slug"])}
+    </aside>
+    <div class="b-main">
     <div class="b-txt">
 {J('      ' + block(B, l, a, x) for x in a["body"])}
     </div>
     <div class="rel"><b>{b["svc"]}</b><div>{"".join(f'<a class="k-more" href="{up}{x}/">{B.label(l, x)} {B.ic("i-arrow-right")}</a>' for x in art["services"])}</div></div>
     <div class="b-src"><b>{b["src"]}</b><ul>{"".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in art["sources"])}</ul><p>{b["care"]}</p></div>
+    </div>
   </div>
 </article>
 
@@ -160,7 +196,8 @@ def article_body(B, lang, l, art):
   </div>
 </section>
 
-</main>'''
+</main>
+{SPY}'''
 
 def list_body(B, lang, l):
     b = BLOG[lang]; nl = '\n'

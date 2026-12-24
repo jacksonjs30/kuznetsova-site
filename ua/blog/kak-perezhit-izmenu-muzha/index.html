@@ -479,6 +479,14 @@ html{-webkit-tap-highlight-color:transparent}
 .f-end{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;margin-top:12px;padding-top:24px;border-top:1px solid rgba(217,188,142,.16);font-size:13px}
 @media(max-width:1100px){.ftr .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.ftr .wrap{gap:40px 22px;padding-block:56px 26px}.f-me,.f-go{grid-column:1/-1}.f-go p{max-width:none}.f-col>a{padding:9px 0}.f-go .btn{width:100%}}
+.askbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;display:none;align-items:center;gap:8px;padding:7px 8px 7px 18px;border-radius:999px;border:1px solid rgba(217,188,142,.38);background:#2b0415;color:var(--ivory);box-shadow:0 14px 34px -12px rgba(24,0,10,.7);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .35s,visibility .35s}
+.askbar.on{transform:none;visibility:visible}
+.askbar p{margin:0 auto 0 0;line-height:1.25;white-space:nowrap}.askbar b{display:block;font:500 17px/1.2 var(--serif)}.askbar p span{font-size:12.5px;color:var(--ivmut)}
+.askbar a{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;background:rgba(217,188,142,.15);color:var(--ivory)}
+.askbar a span{display:none}.askbar .svg{width:21px;height:21px}
+@media(max-width:1100px){.askbar{display:flex}}
+@media(max-width:360px){.askbar{gap:5px;padding-left:15px}.askbar a{width:40px;height:40px}.askbar b{font-size:15.5px}.askbar p span{font-size:11.5px}}
+@media(min-width:700px) and (max-width:1100px){.askbar{left:auto;right:20px;bottom:20px;gap:10px}.askbar p{margin-right:18px}}
 .p-hero h1{font-size:clamp(38px,5vw,74px);line-height:1}
 .p-hero .btn .svg{width:18px;height:18px}
 .rel{margin-top:40px}
@@ -536,6 +544,22 @@ html{-webkit-tap-highlight-color:transparent}
 .b-card .k-more{margin-top:auto;padding-top:22px;justify-content:space-between;width:100%}
 .b-card .k-more small{font-size:14px;font-weight:400;color:var(--mut)}
 .b-card .k-more span{display:inline-flex;align-items:center;gap:8px}
+.askcard{display:none}
+@media(min-width:1101px){.b-art{overflow:clip}.b-art .wrap{max-width:1210px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:0 64px}
+.b-short,.b-main{grid-column:2;max-width:780px}
+.b-side{grid-column:1;grid-row:1/span 2;align-self:start;position:sticky;top:104px;display:flex;flex-direction:column;max-height:calc(100vh - 124px)}
+.b-side .b-toc{margin:0;padding:0;min-height:90px;overflow-y:auto;scrollbar-width:thin}
+.b-side .b-toc b{display:block;padding-bottom:12px}
+.b-side .b-toc a{padding:7px 0 7px 14px;border:0;border-left:2px solid var(--line);font-size:14.5px;line-height:1.35;color:var(--mut)}
+.b-side .b-toc a:hover{color:var(--wine)}
+.b-side .b-toc a[aria-current]{border-left-color:var(--gold);color:var(--head);font-weight:600}
+.askcard{display:block;flex:none;margin-top:24px;padding:22px 20px 20px;border-radius:22px;background:var(--dark);color:var(--ivory)}
+.askcard b{display:block;font:500 21px/1.2 var(--serif)}
+.askcard p{margin:8px 0 0;font-size:14.5px;line-height:1.45;color:var(--ivmut)}
+.askcard div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.askcard a{display:grid;justify-items:center;gap:6px;padding:11px 2px 9px;border-radius:14px;border:1px solid rgba(217,188,142,.32);color:var(--ivory);text-decoration:none;font-size:12px;line-height:1.2;transition:background .25s,border-color .25s}
+.askcard a:hover{background:rgba(217,188,142,.16);border-color:var(--champ)}
+.askcard .svg{width:22px;height:22px;color:var(--champ)}}
 @media(max-width:900px){.b-hero .wrap{grid-template-columns:minmax(0,1fr)}.b-hero .pic{display:none}.b-hero .wrap{gap:0}.b-list-hero .lead{margin-top:18px}}
 @media(max-width:1020px){.b-card{grid-column:span 3}}
 @media(max-width:720px){.b-card{grid-column:1/-1;padding:26px 24px}.b-topic+.b-topic{margin-top:54px}.b-short,.b-cta{padding:24px 22px}.b-txt{font-size:17px}.b-cta .btn{width:100%}}
@@ -598,7 +622,11 @@ html{-webkit-tap-highlight-color:transparent}
 <article class="band light b-art">
   <div class="wrap">
     <div class="b-short"><b>Коротко</b>Одразу після зради не треба вирішувати, іти чи пробачати. Спершу поверніть собі опору: сон, їжу, людину поруч. Потім поговоріть із чоловіком про факти і про те, чого хочете ви обоє. Зберегти стосунки іноді можливо, але лише якщо зв’язок на стороні закінчено і працюють двоє.</div>
-    <nav class="b-toc" aria-label="У статті"><b>У статті</b><a href="#pervye">Що робити в перші дні</a><a href="#vina">Чи винна я</a><a href="#razgovor">Про що говорити з чоловіком</a><a href="#prostit">Чи можна пробачити зраду і зберегти сім’ю</a><a href="#ujti">Як зрозуміти, що краще піти</a><a href="#doverie">Як повертається довіра</a></nav>
+    <aside class="b-side">
+      <nav class="b-toc" aria-label="У статті"><b>У статті</b><a href="#pervye">Що робити в перші дні</a><a href="#vina">Чи винна я</a><a href="#razgovor">Про що говорити з чоловіком</a><a href="#prostit">Чи можна пробачити зраду і зберегти сім’ю</a><a href="#ujti">Як зрозуміти, що краще піти</a><a href="#doverie">Як повертається довіра</a></nav>
+      <div class="askcard"><b>Напишіть мені особисто</b><p>Маєте запитання? Поставте його, я відповім особисто.</p><div><a href="https://wa.me/380503583550?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%2C%20%D0%9A%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%BE%21%20%D0%9C%D0%B0%D1%8E%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%82%D0%B0%D0%BD%D0%BD%D1%8F%20%D1%89%D0%BE%D0%B4%D0%BE%20%D1%81%D1%82%D0%B0%D1%82%D1%82%D1%96%20%C2%AB%D0%AF%D0%BA%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B6%D0%B8%D1%82%D0%B8%20%D0%B7%D1%80%D0%B0%D0%B4%D1%83%20%D1%87%D0%BE%D0%BB%D0%BE%D0%B2%D1%96%D0%BA%D0%B0%20%D1%96%20%D0%B2%D0%B8%D1%80%D1%96%D1%88%D0%B8%D1%82%D0%B8%2C%20%D1%89%D0%BE%20%D1%80%D0%BE%D0%B1%D0%B8%D1%82%D0%B8%20%D0%B4%D0%B0%D0%BB%D1%96%C2%BB." target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#b-whatsapp"/></svg><span>WhatsApp</span></a><a href="https://t.me/laskava_katya" target="_blank" rel="noopener" aria-label="Telegram"><svg class="svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#b-telegram"/></svg><span>Telegram</span></a><a href="https://ig.me/m/laskava_kate" target="_blank" rel="noopener" aria-label="Instagram"><svg class="svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#b-instagram"/></svg><span>Instagram</span></a></div></div>
+    </aside>
+    <div class="b-main">
     <div class="b-txt">
       <p>Одне повідомлення на екрані, і минуле розсипається. Ви перебираєте поїздки, затримки, усмішки і не знаєте, що з цього було правдою.</p>
       <p>Нав’язливі думки, тремтіння, безсоння, то лють, то порожнеча - часта реакція на такий удар. Ви не божеволієте.</p>
@@ -624,6 +652,7 @@ html{-webkit-tap-highlight-color:transparent}
     </div>
     <div class="rel"><b>Чим можу допомогти</b><div><a class="k-more" href="../../psiholog-dlya-pary/">Партнерські консультації <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="k-more" href="../../konsultaciya/">Особиста консультація <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
     <div class="b-src"><b>Джерела</b><ul><li><a href="https://doi.org/10.1111/jmft.12483" target="_blank" rel="noopener">Barraca J., Polanski T. X. Infidelity treatment from an integrative behavioral couple therapy perspective. Journal of Marital and Family Therapy, 2021</a></li><li><a href="https://doi.org/10.1111/famp.12824" target="_blank" rel="noopener">Lebow J., Snyder D. K. Couple therapy in the 2020s: Current status and emerging developments. Family Process, 2022</a></li></ul><p>Стаття дає загальну інформацію і не замінює консультацію лікаря чи психотерапевта.</p></div>
+    </div>
   </div>
 </article>
 
@@ -653,6 +682,19 @@ html{-webkit-tap-highlight-color:transparent}
 </section>
 
 </main>
+<script>
+{
+  const links = [...document.querySelectorAll('.b-toc a')], heads = links.map((a) => document.getElementById(a.hash.slice(1)));
+  const box = document.querySelector('.b-toc'); let last = -2;
+  const spy = () => {
+    let k = -1; heads.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * .35) k = i; });
+    if (k === last) return; last = k;
+    links.forEach((a, i) => { if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (k >= 0 && box.scrollHeight > box.clientHeight) box.scrollTop = links[k].offsetTop - box.offsetTop - box.clientHeight / 2;
+  };
+  addEventListener('scroll', spy, { passive: true }); spy();
+}
+</script>
 
 <footer class="ftr">
   <div class="wrap">
@@ -743,5 +785,16 @@ html{-webkit-tap-highlight-color:transparent}
   })();
 }
 </script>
+<!--ask--><aside class="askbar" aria-label="Напишіть мені" inert><p><b>Напишіть мені</b><span>Відповім особисто</span></p><a href="https://wa.me/380503583550?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%2C%20%D0%9A%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%BE%21%20%D0%9C%D0%B0%D1%8E%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%82%D0%B0%D0%BD%D0%BD%D1%8F%20%D1%89%D0%BE%D0%B4%D0%BE%20%D1%81%D1%82%D0%B0%D1%82%D1%82%D1%96%20%C2%AB%D0%AF%D0%BA%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B6%D0%B8%D1%82%D0%B8%20%D0%B7%D1%80%D0%B0%D0%B4%D1%83%20%D1%87%D0%BE%D0%BB%D0%BE%D0%B2%D1%96%D0%BA%D0%B0%20%D1%96%20%D0%B2%D0%B8%D1%80%D1%96%D1%88%D0%B8%D1%82%D0%B8%2C%20%D1%89%D0%BE%20%D1%80%D0%BE%D0%B1%D0%B8%D1%82%D0%B8%20%D0%B4%D0%B0%D0%BB%D1%96%C2%BB." target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#b-whatsapp"/></svg><span>WhatsApp</span></a><a href="https://t.me/laskava_katya" target="_blank" rel="noopener" aria-label="Telegram"><svg class="svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#b-telegram"/></svg><span>Telegram</span></a><a href="https://ig.me/m/laskava_kate" target="_blank" rel="noopener" aria-label="Instagram"><svg class="svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#b-instagram"/></svg><span>Instagram</span></a></aside>
+<script>
+{
+  // плашка видна после первого экрана и прячется там, где кнопки связи уже есть на странице
+  const bar = document.querySelector('.askbar'), seen = new Set();
+  const upd = () => { const on = scrollY > innerHeight * .7 && !seen.size; bar.classList.toggle('on', on); bar.inert = !on; };
+  const io = new IntersectionObserver((es) => { es.forEach((e) => seen[e.isIntersecting ? 'add' : 'delete'](e.target)); upd(); });
+  document.querySelectorAll('#contact,.ftr,.b-cta').forEach((e) => io.observe(e));
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+}
+</script><!--/ask-->
 </body>
 </html>

@@ -67,6 +67,14 @@ CSS = '''/* страницы услуг: ссылки на них и общие 
 .f-end{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;margin-top:12px;padding-top:24px;border-top:1px solid rgba(217,188,142,.16);font-size:13px}
 @media(max-width:1100px){.ftr .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.ftr .wrap{gap:40px 22px;padding-block:56px 26px}.f-me,.f-go{grid-column:1/-1}.f-go p{max-width:none}.f-col>a{padding:9px 0}.f-go .btn{width:100%}}
+.askbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;display:none;align-items:center;gap:8px;padding:7px 8px 7px 18px;border-radius:999px;border:1px solid rgba(217,188,142,.38);background:#2b0415;color:var(--ivory);box-shadow:0 14px 34px -12px rgba(24,0,10,.7);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .35s,visibility .35s}
+.askbar.on{transform:none;visibility:visible}
+.askbar p{margin:0 auto 0 0;line-height:1.25;white-space:nowrap}.askbar b{display:block;font:500 17px/1.2 var(--serif)}.askbar p span{font-size:12.5px;color:var(--ivmut)}
+.askbar a{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;background:rgba(217,188,142,.15);color:var(--ivory)}
+.askbar a span{display:none}.askbar .svg{width:21px;height:21px}
+@media(max-width:1100px){.askbar{display:flex}}
+@media(max-width:360px){.askbar{gap:5px;padding-left:15px}.askbar a{width:40px;height:40px}.askbar b{font-size:15.5px}.askbar p span{font-size:11.5px}}
+@media(min-width:700px) and (max-width:1100px){.askbar{left:auto;right:20px;bottom:20px;gap:10px}.askbar p{margin-right:18px}}
 .p-hero h1{font-size:clamp(38px,5vw,74px);line-height:1}
 .p-hero .btn .svg{width:18px;height:18px}
 .rel{margin-top:40px}
@@ -125,6 +133,35 @@ def footer(l, lang, cur, up):
   </div>
 </footer>'''
 
+# «Напишите мне»: карточка под содержанием статьи (компьютер) и плашка внизу экрана (телефон, все страницы)
+ASK = {
+ 'ru': dict(h='Напишите мне лично', p='Есть вопрос? Задайте его, я отвечу лично.', bar='Напишите мне', small='Отвечу лично',
+            hi='Здравствуйте, Екатерина! Хочу задать вопрос.', art='Здравствуйте, Екатерина! У меня вопрос по статье «{}».'),
+ 'uk': dict(h='Напишіть мені особисто', p='Маєте запитання? Поставте його, я відповім особисто.', bar='Напишіть мені', small='Відповім особисто',
+            hi='Вітаю, Катерино! Хочу поставити запитання.', art='Вітаю, Катерино! Маю запитання щодо статті «{}».'),
+}
+ASK_JS = """<script>
+{
+  // плашка видна после первого экрана и прячется там, где кнопки связи уже есть на странице
+  const bar = document.querySelector('.askbar'), seen = new Set();
+  const upd = () => { const on = scrollY > innerHeight * .7 && !seen.size; bar.classList.toggle('on', on); bar.inert = !on; };
+  const io = new IntersectionObserver((es) => { es.forEach((e) => seen[e.isIntersecting ? 'add' : 'delete'](e.target)); upd(); });
+  document.querySelectorAll('#contact,.ftr,.b-cta').forEach((e) => io.observe(e));
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+}
+</script>"""
+def ask_links(lang, cur):
+    k = ASK[lang]; art = blog.BY.get((cur or '').replace('blog/', '', 1)) if (cur or '').startswith('blog/') else None
+    text = k['art'].format(plain(art[lang]['h1'])) if art else k['hi']
+    urls = (('WhatsApp', 'https://wa.me/380503583550?text=' + quote(text, safe='')), ('Telegram', 'https://t.me/laskava_katya'), ('Instagram', 'https://ig.me/m/laskava_kate'))
+    return ''.join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}"><svg class="svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#b-{n.lower()}"/></svg><span>{n}</span></a>' for n, u in urls)
+def ask_card(lang, cur):
+    k = ASK[lang]
+    return f'<div class="askcard"><b>{k["h"]}</b><p>{k["p"]}</p><div>{ask_links(lang, cur)}</div></div>'
+def ask_bar(lang, cur):
+    k = ASK[lang]
+    return f'<!--ask--><aside class="askbar" aria-label="{k["bar"]}" inert><p><b>{k["bar"]}</b><span>{k["small"]}</span></p>{ask_links(lang, cur)}</aside>\n{ASK_JS}<!--/ask-->'
+
 def common(t, l, cur, up):
     """Меню, подвал и стили: одинаково на всех страницах."""
     t = re.sub(r'(<div class="dd-m">)\s*.*?\s*(</div>)', lambda m: m[1] + menu(l, cur, up) + m[2], t, count=1, flags=re.S)
@@ -143,6 +180,8 @@ def common(t, l, cur, up):
     t = h + t[k:]
     t, n = re.subn(r'<footer class="ftr">.*?</footer>', lambda m: footer(l, lang, cur, up), t, flags=re.S)
     assert n == 1, n
+    t = re.sub(r'\n?<!--ask-->.*?<!--/ask-->', '', t, flags=re.S)
+    i = t.rfind('</body>'); t = t[:i].rstrip() + '\n' + ask_bar(lang, cur) + '\n' + t[i:]
     i = t.find(MARK)
     if i > 0: t = t[:i] + t[t.find('</style>', i):]
     i = t.rfind('</style>')  # последний блок: основной; раньше стоит блок шрифтов (speed.py)
