@@ -457,9 +457,28 @@ html{-webkit-tap-highlight-color:transparent}
 .calm .k-more,.sph-c .k-more{margin-top:18px}
 .calm p a:not(.k-more),.p-hero .lead a{color:inherit;text-underline-offset:3px}
 .card-btns{align-items:center}.card-btns .k-more,.cta .k-more{margin-top:0}.cta{align-items:center}
-.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;width:100%;max-width:900px}
-.fnav a{padding:8px 0;color:var(--ivmut);text-decoration:none}
-.fnav a:hover,.fnav a[aria-current]{color:var(--champ)}
+.ftr{border-top:0;background:radial-gradient(70% 90% at 12% 0,#3A0A1E 0,rgba(58,10,30,0) 70%),#17000A;font-size:15px}
+.ftr .wrap{display:grid;grid-template-columns:1.35fr 1fr 1.15fr 1fr;gap:44px 48px;align-items:start;justify-content:stretch;padding-block:76px 30px}
+.f-logo{display:flex;align-items:center;gap:14px;color:var(--ivory);text-decoration:none;font:500 21px/1.15 var(--serif)}
+.f-logo small{display:block;margin-top:6px;font:400 13px/1.35 var(--sans);color:var(--ivmut)}
+.flm{width:52px;height:52px;flex:none}
+.f-me p,.f-go p{margin:20px 0 0;line-height:1.6;max-width:320px}
+.f-go p{margin:0 0 18px}
+.f-ig{display:inline-flex;align-items:center;gap:14px;margin-top:24px;padding:12px 22px 12px 14px;border-radius:18px;border:1px solid rgba(217,188,142,.32);background:rgba(217,188,142,.07);color:var(--ivmut);text-decoration:none;font-size:13px;line-height:1.35;transition:border-color .25s,background .25s}
+.f-ig:hover{border-color:var(--champ);background:rgba(217,188,142,.14)}
+.f-ig .svg{width:30px;height:30px;color:var(--champ);flex:none}
+.f-ig b{display:block;font-size:16px;font-weight:600;color:var(--ivory)}
+.ftr .soc{margin-top:16px;gap:10px}.ftr .soc a{width:44px;height:44px}.ftr .soc .svg{width:19px;height:19px}
+.f-col{display:flex;flex-direction:column;align-items:flex-start}
+.f-col>b{margin-bottom:14px;font:600 13px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--champ)}
+.f-col>a{padding:7px 0;line-height:1.4;color:var(--ivmut);text-decoration:none}
+.f-col>a:hover,.f-col>a[aria-current]{color:var(--champ)}
+.f-col .f-all{display:inline-flex;align-items:center;gap:8px;margin-top:6px;color:var(--ivory);font-weight:600}
+.f-all .svg{width:17px;height:17px}
+.f-go .btn{margin-bottom:12px}
+.f-end{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;margin-top:12px;padding-top:24px;border-top:1px solid rgba(217,188,142,.16);font-size:13px}
+@media(max-width:1100px){.ftr .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.ftr .wrap{gap:40px 22px;padding-block:56px 26px}.f-me,.f-go{grid-column:1/-1}.f-go p{max-width:none}.f-col>a{padding:9px 0}.f-go .btn{width:100%}}
 .p-hero h1{font-size:clamp(38px,5vw,74px);line-height:1}
 .p-hero .btn .svg{width:18px;height:18px}
 .rel{margin-top:40px}
@@ -485,7 +504,7 @@ html{-webkit-tap-highlight-color:transparent}
         <button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true">Услуги <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
         <div class="dd-m"><a href="#top" aria-current="page">Личная консультация <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="../psiholog-dlya-pary/">Партнёрские консультации <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="../semejnye-rasstanovki/">Системные семейные расстановки <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="../psiholog-vygoranie/">Психолог при выгорании <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="../#svc-med">Медитации</a><a href="../master-gruppa/">Онлайн мастер-группа <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="../retrit/">Ретриты <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="../nastavnichestvo/">Личное наставничество <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
       </div>
-      <a href="#faq">Вопросы</a>
+      <a class="blog-l" href="../blog/">Блог</a>
     </nav>
     <div class="lang" aria-label="Язык"><a href="#top" hreflang="ru" data-lang="ru" aria-current="true">RU</a><a href="../ua/konsultaciya/" hreflang="uk" data-lang="uk">UA</a></div>
     <div class="soc">
@@ -501,7 +520,7 @@ html{-webkit-tap-highlight-color:transparent}
   <a href="../#about">Обо мне</a><a href="../#way">Подход</a>
   <p class="mnav-h">Услуги</p>
   <div class="mnav-sub"><a href="#top" aria-current="page">Личная консультация <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="../psiholog-dlya-pary/">Партнёрские консультации <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="../semejnye-rasstanovki/">Системные семейные расстановки <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="../psiholog-vygoranie/">Психолог при выгорании <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="../#svc-med">Медитации</a><a href="../master-gruppa/">Онлайн мастер-группа <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="../retrit/">Ретриты <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="../nastavnichestvo/">Личное наставничество <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
-  <a href="#faq">Вопросы</a>
+  <a class="blog-l" href="../blog/">Блог</a>
   <button class="btn champ" type="button" data-book="Бесплатная консультация">Бесплатная консультация</button>
 </nav>
 
@@ -667,6 +686,7 @@ html{-webkit-tap-highlight-color:transparent}
       <details><summary>На каком языке?</summary><p>На русском или украинском, как вам удобнее.</p></details>
       <details><summary>Что если мне не подойдёт?</summary><p>Бесплатное знакомство ни к чему не обязывает: вы знакомитесь со мной и моим подходом и сами решаете, продолжать ли.</p></details>
       <details><summary>Это конфиденциально?</summary><p>Да. Всё, что вы рассказываете на встречах, остаётся между нами.</p></details>
+      <div class="rel b-rel"><b>Статьи по теме</b><div><a class="k-more" href="../blog/sozavisimye-otnosheniya/">Созависимые отношения: признаки и как выйти</a><a class="k-more" href="../blog/kak-prohodit-konsultaciya-psihologa/">Как проходит консультация психолога онлайн</a><a class="k-more" href="../blog/kak-povysit-samoocenku/">Как повысить самооценку и полюбить себя</a><a class="k-more" href="../blog/strah-bolshih-deneg/">Страх больших денег и финансовый потолок</a></div></div>
     </div>
   </div>
 </section>
@@ -687,8 +707,16 @@ html{-webkit-tap-highlight-color:transparent}
 
 <footer class="ftr">
   <div class="wrap">
-    <nav class="fnav" aria-label="Услуги"><a href="#top" aria-current="page">Личная консультация</a><a href="../psiholog-dlya-pary/">Партнёрские консультации</a><a href="../semejnye-rasstanovki/">Системные семейные расстановки</a><a href="../psiholog-vygoranie/">Психолог при выгорании</a><a href="../#svc-med">Медитации</a><a href="../master-gruppa/">Онлайн мастер-группа</a><a href="../retrit/">Ретриты</a><a href="../nastavnichestvo/">Личное наставничество</a></nav>
-    <svg class="flm" viewBox="0 0 512 512" aria-hidden="true"><use href="#lm"/></svg><span>© 2026 Екатерина Кузнецова · психолог и трансформационный коуч</span>
+    <div class="f-me">
+      <a class="f-logo" href="../"><svg class="flm" viewBox="0 0 512 512" aria-hidden="true"><use href="#lm"/></svg><span>Екатерина Кузнецова<small>психолог и трансформационный коуч</small></span></a>
+      <p>Помогаю разобраться в отношениях, деньгах и своём состоянии. Онлайн, на русском и украинском.</p>
+      <a class="f-ig" href="https://www.instagram.com/laskava_kate/" target="_blank" rel="noopener"><svg class="svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#b-instagram"/></svg><span><b>@laskava_kate</b>Мой Instagram</span></a>
+      <div class="soc"><a href="https://t.me/laskava_katya" target="_blank" rel="noopener" aria-label="Telegram"><svg class="svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#b-telegram"/></svg></a><a href="https://wa.me/380503583550" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#b-whatsapp"/></svg></a></div>
+    </div>
+    <nav class="f-col" aria-label="Услуги"><b>Услуги</b><a href="#top" aria-current="page">Личная консультация</a><a href="../psiholog-dlya-pary/">Партнёрские консультации</a><a href="../semejnye-rasstanovki/">Системные семейные расстановки</a><a href="../psiholog-vygoranie/">Психолог при выгорании</a><a href="../#svc-med">Медитации</a><a href="../master-gruppa/">Онлайн мастер-группа</a><a href="../retrit/">Ретриты</a><a href="../nastavnichestvo/">Личное наставничество</a></nav>
+    <nav class="f-col" aria-label="Блог"><b>Блог</b><a href="../blog/emocionalnoe-vygoranie/">Эмоциональное выгорание</a><a href="../blog/separaciya-ot-roditelej/">Сепарация от родителей</a><a href="../blog/kak-povysit-samoocenku/">Как повысить самооценку</a><a href="../blog/lichnye-granicy/">Личные границы</a><a href="../blog/sozavisimye-otnosheniya/">Созависимые отношения</a><a href="../blog/rasstanovki-po-hellingeru/">Расстановки по Хеллингеру</a><a class="f-all" href="../blog/">Все статьи <svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></nav>
+    <div class="f-col f-go"><b>Познакомимся</b><p>30 минут онлайн, бесплатно и без обязательств.</p><button class="btn champ" type="button" data-book="Бесплатная консультация">Бесплатная консультация</button><a href="../#about">Обо мне</a><a href="../#faq">Частые вопросы</a></div>
+    <div class="f-end"><span>© 2026 Екатерина Кузнецова</span><span>Материалы сайта не заменяют консультацию врача или психотерапевта.</span></div>
   </div>
 </footer>
 

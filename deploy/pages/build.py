@@ -10,11 +10,11 @@
 import html, json, os, re, sys
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import texts_ru, texts_uk
+import texts_ru, texts_uk, blog
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITE = 'https://psykate.com.ua/'
-DATE = '2026-12-18'
+DATE = '2026-12-24'
 ORDER = ['konsultaciya', 'psiholog-dlya-pary', 'semejnye-rasstanovki', 'psiholog-vygoranie',
          'meditacii', 'master-gruppa', 'retrit', 'nastavnichestvo']
 ANCHOR = {'psiholog-dlya-pary': '#svc-partner', 'semejnye-rasstanovki': '#svc-family',
@@ -45,9 +45,28 @@ CSS = '''/* страницы услуг: ссылки на них и общие 
 .calm .k-more,.sph-c .k-more{margin-top:18px}
 .calm p a:not(.k-more),.p-hero .lead a{color:inherit;text-underline-offset:3px}
 .card-btns{align-items:center}.card-btns .k-more,.cta .k-more{margin-top:0}.cta{align-items:center}
-.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;width:100%;max-width:900px}
-.fnav a{padding:8px 0;color:var(--ivmut);text-decoration:none}
-.fnav a:hover,.fnav a[aria-current]{color:var(--champ)}
+.ftr{border-top:0;background:radial-gradient(70% 90% at 12% 0,#3A0A1E 0,rgba(58,10,30,0) 70%),#17000A;font-size:15px}
+.ftr .wrap{display:grid;grid-template-columns:1.35fr 1fr 1.15fr 1fr;gap:44px 48px;align-items:start;justify-content:stretch;padding-block:76px 30px}
+.f-logo{display:flex;align-items:center;gap:14px;color:var(--ivory);text-decoration:none;font:500 21px/1.15 var(--serif)}
+.f-logo small{display:block;margin-top:6px;font:400 13px/1.35 var(--sans);color:var(--ivmut)}
+.flm{width:52px;height:52px;flex:none}
+.f-me p,.f-go p{margin:20px 0 0;line-height:1.6;max-width:320px}
+.f-go p{margin:0 0 18px}
+.f-ig{display:inline-flex;align-items:center;gap:14px;margin-top:24px;padding:12px 22px 12px 14px;border-radius:18px;border:1px solid rgba(217,188,142,.32);background:rgba(217,188,142,.07);color:var(--ivmut);text-decoration:none;font-size:13px;line-height:1.35;transition:border-color .25s,background .25s}
+.f-ig:hover{border-color:var(--champ);background:rgba(217,188,142,.14)}
+.f-ig .svg{width:30px;height:30px;color:var(--champ);flex:none}
+.f-ig b{display:block;font-size:16px;font-weight:600;color:var(--ivory)}
+.ftr .soc{margin-top:16px;gap:10px}.ftr .soc a{width:44px;height:44px}.ftr .soc .svg{width:19px;height:19px}
+.f-col{display:flex;flex-direction:column;align-items:flex-start}
+.f-col>b{margin-bottom:14px;font:600 13px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--champ)}
+.f-col>a{padding:7px 0;line-height:1.4;color:var(--ivmut);text-decoration:none}
+.f-col>a:hover,.f-col>a[aria-current]{color:var(--champ)}
+.f-col .f-all{display:inline-flex;align-items:center;gap:8px;margin-top:6px;color:var(--ivory);font-weight:600}
+.f-all .svg{width:17px;height:17px}
+.f-go .btn{margin-bottom:12px}
+.f-end{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;margin-top:12px;padding-top:24px;border-top:1px solid rgba(217,188,142,.16);font-size:13px}
+@media(max-width:1100px){.ftr .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.ftr .wrap{gap:40px 22px;padding-block:56px 26px}.f-me,.f-go{grid-column:1/-1}.f-go p{max-width:none}.f-col>a{padding:9px 0}.f-go .btn{width:100%}}
 .p-hero h1{font-size:clamp(38px,5vw,74px);line-height:1}
 .p-hero .btn .svg{width:18px;height:18px}
 .rel{margin-top:40px}
@@ -57,6 +76,12 @@ CSS = '''/* страницы услуг: ссылки на них и общие 
 @media(max-width:560px){.rel div{flex-direction:column}.p-hero .btn .svg{display:none}}
 '''
 MARK = '/* страницы услуг:'
+FOOT = {
+ 'ru': dict(about='Помогаю разобраться в отношениях, деньгах и своём состоянии. Онлайн, на русском и украинском.', ig='Мой Instagram', blog='Блог', all='Все статьи',
+   go='Познакомимся', gop='30 минут онлайн, бесплатно и без обязательств.', me='Обо мне', care='Материалы сайта не заменяют консультацию врача или психотерапевта.'),
+ 'uk': dict(about='Допомагаю розібратися у стосунках, грошах і своєму стані. Онлайн, українською та російською.', ig='Мій Instagram', blog='Блог', all='Усі статті',
+   go='Познайомимося', gop='30 хвилин онлайн, безкоштовно і без зобов’язань.', me='Про мене', care='Матеріали сайту не замінюють консультацію лікаря чи психотерапевта.'),
+}
 
 def ic(n): return f'<svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#{n}"/></svg>'
 def rd(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
@@ -78,18 +103,50 @@ def menu(l, cur, up, icons=True):
         out.append(f'<a href="{href}"{c}>{label(l, s)}{" " + ic("i-arrow-up-right") if icons else ""}</a>')
     return ''.join(out)
 
+def footer(l, lang, cur, up):
+    """Подвал: кто это, соцсети, услуги, статьи, контакты."""
+    F = FOOT[lang]
+    br = lambda n: f'<svg class="svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#b-{n}"/></svg>'
+    ext = 'target="_blank" rel="noopener"'
+    here = lambda a: ' aria-current="page"' if cur == 'blog/' + a['slug'] else ''
+    arts = ''.join(f'<a href="{up}blog/{a["slug"]}/"{here(a)}>{blog.FOOT[a["slug"]][lang]}</a>' for a in blog.footer_articles())
+    return f'''<footer class="ftr">
+  <div class="wrap">
+    <div class="f-me">
+      <a class="f-logo" href="{up or '#top'}"><svg class="flm" viewBox="0 0 512 512" aria-hidden="true"><use href="#lm"/></svg><span>{l["name"]}<small>{l["tag"]}</small></span></a>
+      <p>{F["about"]}</p>
+      <a class="f-ig" href="https://www.instagram.com/laskava_kate/" {ext}>{br("instagram")}<span><b>@laskava_kate</b>{F["ig"]}</span></a>
+      <div class="soc"><a href="https://t.me/laskava_katya" {ext} aria-label="Telegram">{br("telegram")}</a><a href="https://wa.me/380503583550" {ext} aria-label="WhatsApp">{br("whatsapp")}</a></div>
+    </div>
+    <nav class="f-col" aria-label="{l["services"]}"><b>{l["services"]}</b>{menu(l, cur, up, False)}</nav>
+    <nav class="f-col" aria-label="{F["blog"]}"><b>{F["blog"]}</b>{arts}<a class="f-all" href="{up}blog/">{F["all"]} {ic("i-arrow-right")}</a></nav>
+    <div class="f-col f-go"><b>{F["go"]}</b><p>{F["gop"]}</p><button class="btn champ" type="button" data-book="{l["freebook"]}">{l["freebook"]}</button><a href="{up}#about">{F["me"]}</a><a href="{up}#faq">{l["faq"]}</a></div>
+    <div class="f-end"><span>© 2026 {l["name"]}</span><span>{F["care"]}</span></div>
+  </div>
+</footer>'''
+
 def common(t, l, cur, up):
     """Меню, подвал и стили: одинаково на всех страницах."""
     t = re.sub(r'(<div class="dd-m">)\s*.*?\s*(</div>)', lambda m: m[1] + menu(l, cur, up) + m[2], t, count=1, flags=re.S)
     t = re.sub(r'(<div class="mnav-sub">).*?(</div>)', lambda m: m[1] + menu(l, cur, up) + m[2], t, count=1, flags=re.S)
-    t = re.sub(r'\s*<nav class="fnav".*?</nav>', '', t, flags=re.S)
-    t = one(t, '<footer class="ftr">\n  <div class="wrap">', f'<footer class="ftr">\n  <div class="wrap">\n    <nav class="fnav" aria-label="{l["services"]}">{menu(l, cur, up, False)}</nav>')
     # превью ссылки: снимок главного экрана этой страницы (deploy/pages/og.py)
-    t, n = re.subn(r'(<meta property="og:image" content=")[^"]*', lambda m: f'{m[1]}{SITE}og/{"ua" if l["pre"] else "ru"}-{cur or "glavnaya"}.jpg', t)
+    t, n = re.subn(r'(<meta property="og:image" content=")[^"]*', lambda m: f'{m[1]}{SITE}og/{"ua" if l["pre"] else "ru"}-{(cur or "glavnaya").replace("/", "-")}.jpg', t)
+    assert n == 1, n
+    # в меню «Блог» вместо «Вопросов» (решение владельца 24.12.2026); сам блок вопросов на страницах остаётся
+    lang = 'uk' if l['pre'] else 'ru'
+    now = ' aria-current="page"' if cur == 'blog' else ''
+    link = f'<a class="blog-l" href="{up}blog/"{now}>{blog.BLOG[lang]["menu"]}</a>'
+    k = t.index('<main id="top">'); h = t[:k]
+    if '#faq">' in h: h = re.sub(r'\s*<a class="blog-l"[^>]*>.*?</a>', '', h)
+    h, n = re.subn(r'<a class="blog-l"[^>]*>.*?</a>|<a href="[^"]*#faq">.*?</a>', lambda m: link, h)
+    assert n == 2, n
+    t = h + t[k:]
+    t, n = re.subn(r'<footer class="ftr">.*?</footer>', lambda m: footer(l, lang, cur, up), t, flags=re.S)
     assert n == 1, n
     i = t.find(MARK)
     if i > 0: t = t[:i] + t[t.find('</style>', i):]
-    return one(t, '</style>', CSS + '</style>')
+    i = t.rfind('</style>')  # последний блок: основной; раньше стоит блок шрифтов (speed.py)
+    return t[:i] + CSS + t[i:]
 
 def old_pages(lang):
     l = L[lang]; pre = l['pre']
@@ -117,7 +174,9 @@ def old_pages(lang):
     arts = re.findall(r'<article class="sph-c">.*?</article>', t, re.S); assert len(arts) == 3
     for art, s, txt in ((arts[1], 'psiholog-dlya-pary', l['pair']), (arts[2], 'psiholog-vygoranie', l['burn'])):
         if 'k-more' not in art: t = t.replace(art, art.replace('</article>', f'  <a class="k-more" href="../{s}/">{txt} {ic("i-arrow-right")}</a>\n      </article>'))
-    wr(p, t)
+    t = re.sub(r'\s*<div class="rel b-rel">.*?</div></div>', '', t, flags=re.S)
+    i = t.index('</details>\n    </div>', t.index('id="faq"')) + len('</details>')
+    wr(p, t[:i] + '\n      ' + blog.rel_block(lang, 'konsultaciya', '../') + t[i:])
 
 def schema(tpl, l, lang, s, d):
     g = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', tpl, re.S)[1])['@graph']
@@ -245,7 +304,7 @@ def body(l, s, d):
     <h2>{l["faq"]}</h2>
     <div>
 {J(f'      <details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(d["faq"]))}
-      <div class="rel"><b>{l["rel"]}</b><div>{"".join(f'<a class="k-more" href="../{r}/">{label(l, r)} {ic("i-arrow-right")}</a>' for r in d["rel"])}</div></div>
+      <div class="rel"><b>{l["rel"]}</b><div>{"".join(f'<a class="k-more" href="../{r}/">{label(l, r)} {ic("i-arrow-right")}</a>' for r in d["rel"])}</div></div>{blog.rel_block("uk" if l["pre"] else "ru", s, "../")}
     </div>
   </div>
 </section>
@@ -280,13 +339,15 @@ def build(lang):
 
 def sitemap():
     u = []
-    for s in [''] + [x + '/' for x in ORDER if x != 'meditacii']:
+    for s, day in [('', DATE)] + [(x + '/', DATE) for x in ORDER if x != 'meditacii'] + blog.sitemap_items():
         alt = ''.join(f'    <xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{p}{s}"/>\n' for h, p in (('ru', ''), ('uk', 'ua/'), ('x-default', '')))
-        for p in ('', 'ua/'): u.append(f'  <url>\n    <loc>{SITE}{p}{s}</loc>\n    <lastmod>{DATE}</lastmod>\n{alt}  </url>\n')
+        for p in ('', 'ua/'): u.append(f'  <url>\n    <loc>{SITE}{p}{s}</loc>\n    <lastmod>{day}</lastmod>\n{alt}  </url>\n')
     wr('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(u) + '</urlset>\n')
 
 for lang in ('ru', 'uk'): old_pages(lang)
 for lang in ('ru', 'uk'): build(lang)
+for lang in ('ru', 'uk'): blog.build(sys.modules[__name__], lang)
+blog.llms(sys.modules[__name__])
 sitemap()
 import speed; speed.run()  # лёгкие картинки и шрифты (deploy/pages/speed.py)
 print('готово')

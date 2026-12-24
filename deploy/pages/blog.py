@@ -1,0 +1,261 @@
+# -*- coding: utf-8 -*-
+"""Блог: списки /blog/ и /ua/blog/ и страницы статей. Вызывает build.py, тексты в texts_blog.py."""
+import json, re
+from datetime import date
+from urllib.parse import quote
+import texts_blog
+
+ARTICLES, BLOG, TOPICS = texts_blog.ARTICLES, texts_blog.BLOG, texts_blog.TOPICS
+BY = {a['slug']: a for a in ARTICLES}
+# статьи в подвале каждой страницы, короткие названия
+FOOT = {
+ 'emocionalnoe-vygoranie': dict(ru='Эмоциональное выгорание', uk='Емоційне вигорання'),
+ 'separaciya-ot-roditelej': dict(ru='Сепарация от родителей', uk='Сепарація від батьків'),
+ 'kak-povysit-samoocenku': dict(ru='Как повысить самооценку', uk='Як підвищити самооцінку'),
+ 'lichnye-granicy': dict(ru='Личные границы', uk='Особисті кордони'),
+ 'sozavisimye-otnosheniya': dict(ru='Созависимые отношения', uk='Співзалежні стосунки'),
+ 'rasstanovki-po-hellingeru': dict(ru='Расстановки по Хеллингеру', uk='Розстановки за Хеллінгером'),
+}
+MONTHS = {'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(),
+          'uk': 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня'.split()}
+CSS = '''/* блог (deploy/pages/blog.py) */
+.b-hero .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
+.b-hero h1{font-size:clamp(34px,4.3vw,60px);line-height:1.06}
+.b-hero .pic{max-width:360px}
+
+.b-list-hero h1{font-size:clamp(40px,5.4vw,76px)}
+.b-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:26px;font-size:15px;color:var(--ivmut)}
+.b-meta b{color:var(--champ);font-weight:600}
+.kicker a{color:inherit;text-decoration:none}.kicker a:hover{text-decoration:underline;text-underline-offset:5px}
+.b-art .wrap{max-width:820px}
+.b-short{padding:28px 30px;border-radius:24px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);font-size:19px;line-height:1.6}
+.b-short b{display:block;font:500 22px/1.25 var(--serif);color:var(--head);margin-bottom:8px}
+.b-toc{margin:34px 0 0;padding:0 0 0 2px}
+.b-toc b{font:600 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.b-toc a{display:block;padding:9px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.b-toc a:hover{color:var(--wine)}
+.b-txt{font-size:18px;line-height:1.72;margin-top:34px}
+.b-txt h2{font-size:clamp(27px,3vw,37px);line-height:1.15;margin-top:56px}
+.b-txt h2::after{margin-top:16px}
+.b-txt p,.b-txt ul,.b-txt ol{margin:18px 0 0}
+.b-txt ul,.b-txt ol{padding:0;list-style:none;display:grid;gap:12px}
+.b-txt li{position:relative;padding-left:34px}
+.b-txt ul li::before{content:"";position:absolute;left:6px;top:.68em;width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--gold)}
+.b-txt ol{counter-reset:b}
+.b-txt ol li{counter-increment:b}
+.b-txt ol li::before{content:counter(b);position:absolute;left:4px;top:.08em;font:500 21px/1.4 var(--serif);color:var(--gold)}
+.b-txt li b{color:var(--head)}
+.b-txt .calm{margin-top:34px}.b-txt .calm p{margin-top:0}
+.b-cta{margin-top:38px;padding:28px 30px;border-radius:24px;background:var(--dark);color:var(--ivory);display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
+.b-cta p{margin:0;flex:1 1 300px;font:500 21px/1.4 var(--serif)}
+.b-src{margin-top:56px;padding-top:26px;border-top:1px solid var(--line);font-size:15px;line-height:1.6;color:var(--mut)}
+.b-src b{color:var(--head)}
+.b-src ul{margin:10px 0 0;padding-left:18px}.b-src li+li{margin-top:6px}
+.b-src p{margin-top:16px}.b-src a{overflow-wrap:anywhere;text-underline-offset:3px}
+.b-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.b-tags a{padding:11px 20px;border-radius:999px;border:1px solid rgba(217,188,142,.36);color:var(--ivory);text-decoration:none;font-size:15px;transition:background .25s,border-color .25s}
+.b-tags a:hover{background:rgba(217,188,142,.14);border-color:var(--champ)}
+.b-topic+.b-topic{margin-top:72px}
+.b-topic{scroll-margin-top:110px}
+.b-topic>h2{display:flex;align-items:center;gap:16px;font-size:clamp(28px,3.2vw,42px)}.b-topic>h2::after{display:none}
+.b-topic>h2 .svg{width:34px;height:34px;color:var(--gold);flex:none}
+.b-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin-top:28px}
+.b-card{grid-column:span 2;display:flex;flex-direction:column;padding:30px 30px 28px;border-radius:26px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .35s,border-color .35s}
+@media(min-width:1021px){.b-card:nth-child(4):nth-last-child(2),.b-card:nth-child(5):last-child{grid-column:span 3}}
+.b-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.b-card h3{font:500 clamp(21px,1.8vw,25px)/1.25 var(--serif);color:var(--head);margin:0}
+.b-card p{margin:14px 0 0;color:var(--mut);line-height:1.55}
+.b-card .k-more{margin-top:auto;padding-top:22px;justify-content:space-between;width:100%}
+.b-card .k-more small{font-size:14px;font-weight:400;color:var(--mut)}
+.b-card .k-more span{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:900px){.b-hero .wrap{grid-template-columns:minmax(0,1fr)}.b-hero .pic{display:none}.b-hero .wrap{gap:0}.b-list-hero .lead{margin-top:18px}}
+@media(max-width:1020px){.b-card{grid-column:span 3}}
+@media(max-width:720px){.b-card{grid-column:1/-1;padding:26px 24px}.b-topic+.b-topic{margin-top:54px}.b-short,.b-cta{padding:24px 22px}.b-txt{font-size:17px}.b-cta .btn{width:100%}}
+'''
+
+
+def day(lang, iso):
+    d = date.fromisoformat(iso)
+    return f'{d.day} {MONTHS[lang][d.month - 1]} {d.year}'
+
+def words(B, a):
+    parts = [a['short']] + [y for x in a['body'] for z in x[1:] for y in (z if isinstance(z, list) else [z])] + [y for x in a['faq'] for y in x]
+    return len(B.plain(' '.join(parts)).split())
+
+def minutes(B, a): return max(1, round(words(B, a) / 170))
+
+def deeper(t, n):
+    """Сдвигает относительные пути шаблона konsultaciya на n папок глубже."""
+    return re.sub(r'(?<![./\w])\.\./', '../' * (n + 1), t)
+
+def block(B, l, a, x):
+    k = x[0]
+    if k == 'h': return f'<h2 id="{x[1]}">{x[2]}</h2>'
+    if k == 'p': return f'<p>{x[1]}</p>'
+    if k in ('ul', 'ol'): return f'<{k}>' + ''.join(f'<li>{i}</li>' for i in x[1]) + f'</{k}>'
+    if k == 'note': return f'<div class="calm"><b>{x[1]}</b><p>{x[2]}</p></div>'
+    if k == 'cta': return f'<div class="b-cta"><p>{x[1]}</p><button class="btn champ" type="button" data-book="{a["book"]}">{x[2]}</button></div>'
+    raise ValueError(k)
+
+def article_body(B, lang, l, art):
+    a, b, up = art[lang], BLOG[lang], '../../'
+    pic = B.img(dict(l, img='../' + l['img']), art['pic'], b['author'], B.size(art['pic'][0]), 'fetchpriority="high"')
+    wa = 'https://wa.me/380503583550?text=' + quote(l['hello'] + a['book'][0].lower() + a['book'][1:], safe='')
+    br = lambda n: f'<svg class="svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#b-{n.lower()}"/></svg> {n}'
+    toc = ''.join(f'<a href="#{x[1]}">{x[2]}</a>' for x in a['body'] if x[0] == 'h')
+    n = ARTICLES.index(art); order = ARTICLES[n + 1:] + ARTICLES[:n]
+    same = sorted(order, key=lambda o: -len(set(o['services']) & set(art['services'])))[:3]
+    rel = ''.join(f'<a class="k-more" href="../{o["slug"]}/">{o[lang]["h1"]} {B.ic("i-arrow-right")}</a>' for o in same)
+    rel = f'<div class="rel"><b>{b["rel"]}</b><div>{rel}</div></div>' if same else ''
+    J = '\n'.join
+    return f'''<main id="top">
+<section class="hero p-hero b-hero">
+  <div class="wrap">
+    <div class="hero-name">
+      <p class="kicker"><a href="../">{b["menu"]}</a></p>
+      <h1>{a["h1"]}</h1>
+    </div>
+    <div class="pic">
+      <div class="glow"></div>
+      <div class="frame"></div>
+      <div class="photo">{pic}</div>
+    </div>
+    <div class="hero-text">
+      <div class="b-meta"><span><b>{b["author"]}</b>, {b["role"]}</span><time datetime="{art["date"]}">{day(lang, art["date"])}</time><span>{minutes(B, a)} {b["minutes"]}</span></div>
+    </div>
+  </div>
+</section>
+
+<article class="band light b-art">
+  <div class="wrap">
+    <div class="b-short"><b>{b["short"]}</b>{a["short"]}</div>
+    <nav class="b-toc" aria-label="{b["toc"]}"><b>{b["toc"]}</b>{toc}</nav>
+    <div class="b-txt">
+{J('      ' + block(B, l, a, x) for x in a["body"])}
+    </div>
+    <div class="rel"><b>{b["svc"]}</b><div>{"".join(f'<a class="k-more" href="{up}{x}/">{B.label(l, x)} {B.ic("i-arrow-right")}</a>' for x in art["services"])}</div></div>
+    <div class="b-src"><b>{b["src"]}</b><ul>{"".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in art["sources"])}</ul><p>{b["care"]}</p></div>
+  </div>
+</article>
+
+<section class="band faq light alt" id="faq">
+  <div class="wrap">
+    <h2>{b["faq"]}</h2>
+    <div>
+{J(f'      <details{" open" if i == 0 else ""}><summary>{q}</summary><p>{t}</p></details>' for i, (q, t) in enumerate(a["faq"]))}
+      {rel}
+    </div>
+  </div>
+</section>
+
+<section class="band end dark" id="contact">
+  <div class="wrap">
+    <h2>{a["end_h"]}</h2>
+    <p class="lead">{a["end"]}</p>
+    <div class="msg">
+      <a href="{wa}" target="_blank" rel="noopener">{br("WhatsApp")}</a>
+      <a href="https://t.me/laskava_katya" target="_blank" rel="noopener">{br("Telegram")}</a>
+      <a href="https://ig.me/m/laskava_kate" target="_blank" rel="noopener">{br("Instagram")}</a>
+    </div>
+  </div>
+</section>
+
+</main>'''
+
+def list_body(B, lang, l):
+    b = BLOG[lang]; nl = '\n'
+    pic = B.img(l, ('kate-cafe', '50% 20%'), b['author'], B.size('kate-cafe'), 'fetchpriority="high"')
+    def card(s):
+        a = BY[s][lang]
+        return f'      <a class="b-card" href="{s}/"><h3>{a["h1"]}</h3><p>{a["card"]}</p><span class="k-more"><span>{b["read"]} {B.ic("i-arrow-right")}</span><small>{minutes(B, a)} {b["minutes"]}</small></span></a>'
+    tags = ''.join(f'<a href="#t{i + 1}">{n[lang]}</a>' for i, (_, n, _) in enumerate(TOPICS))
+    groups = nl.join(f'''    <section class="b-topic" id="t{i + 1}">
+      <h2>{B.ic(icon)}{n[lang]}</h2>
+      <div class="b-list">
+{nl.join(card(s) for s in ss)}
+      </div>
+    </section>''' for i, (icon, n, ss) in enumerate(TOPICS))
+    return f'''<main id="top">
+<section class="hero p-hero b-hero b-list-hero">
+  <div class="wrap">
+    <div class="hero-name">
+      <h1>{b["h1"]}</h1>
+    </div>
+    <div class="pic">
+      <div class="glow"></div>
+      <div class="frame"></div>
+      <div class="photo">{pic}</div>
+    </div>
+    <div class="hero-text">
+      <p class="lead">{b["lead"]}</p>
+      <nav class="b-tags" aria-label="{b["topics"]}">{tags}</nav>
+    </div>
+  </div>
+</section>
+
+<div class="band light">
+  <div class="wrap">
+{groups}
+  </div>
+</div>
+
+</main>'''
+
+def schema(B, tpl, l, lang, art=None):
+    g = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', tpl, re.S)[1])['@graph']
+    person = next(x for x in g if x['@type'] == 'Person'); person.pop('makesOffer', None)
+    site = next(x for x in g if x['@type'] == 'WebSite'); me = {'@id': person['@id']}
+    b = BLOG[lang]; home = B.SITE + l['pre']; url = home + 'blog/'
+    crumbs = [(l['home'], home), (b['menu'], url)]
+    if art:
+        a = art[lang]; u = f'{url}{art["slug"]}/'; crumbs.append((a['h1'], u))
+        node = [{'@type': 'BlogPosting', '@id': u + '#article', 'mainEntityOfPage': u, 'url': u, 'headline': a['h1'], 'description': a['desc'],
+                 'image': f'{B.SITE}img/{art["pic"][0]}.jpg', 'inLanguage': lang, 'datePublished': art['date'], 'dateModified': art.get('updated', art['date']),
+                 'author': me, 'publisher': me, 'wordCount': words(B, a), 'about': {'@id': f'{home}{art["services"][0]}/#service'}, 'citation': [x[1] for x in art['sources']]},
+                {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': B.plain(t)}} for q, t in a['faq']]}]
+    else:
+        node = [{'@type': 'Blog', '@id': url + '#blog', 'url': url, 'name': b['title'], 'description': b['desc'], 'inLanguage': lang, 'author': me,
+                 'blogPost': [{'@type': 'BlogPosting', '@id': f'{url}{x["slug"]}/#article', 'url': f'{url}{x["slug"]}/', 'headline': x[lang]['h1'], 'datePublished': x['date'], 'author': me} for x in ARTICLES]}]
+    node.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(crumbs)]})
+    return json.dumps({'@context': 'https://schema.org', '@graph': [site, person] + node}, ensure_ascii=False, separators=(',', ':'))
+
+def build(B, lang):
+    l, b = B.L[lang], BLOG[lang]
+    tpl = B.rd(l['pre'] + 'konsultaciya/index.html')
+    title0 = re.search(r'<title>(.*?)</title>', tpl)[1]; desc0 = re.search(r'name="description" content="(.*?)"', tpl)[1]
+    sch = re.search(r'<script type="application/ld\+json">.*?</script>', tpl, re.S)[0]
+    for art in [None] + ARTICLES:
+        path = 'blog/' + (art['slug'] + '/' if art else ''); d = art[lang] if art else b
+        head, rest = tpl.split('</head>', 1)
+        head = head.replace(title0, d['title']).replace(desc0, d['desc'])
+        head = re.sub(r'((?:href|content)="https://psykate\.com\.ua/(?:ua/)?)konsultaciya/', lambda m: m[1] + path, head)
+        head = B.one(head, sch, f'<script type="application/ld+json">{schema(B, tpl, l, lang, art)}</script>')
+        if art:
+            head = re.sub(r'(<meta property="og:type" content=")[^"]*', r'\1article', head)
+            head, rest = deeper(head, 1), deeper(rest, 1)
+        rest = re.sub(r'<main id="top">.*?</main>', lambda m: article_body(B, lang, l, art) if art else list_body(B, lang, l), rest, flags=re.S)
+        rest = re.sub(r'(<div class="lang".*?</div>)', lambda m: m[1].replace('konsultaciya/', path), rest, count=1, flags=re.S)
+        rest = re.sub(r"\n  // отзывы: карусель.*?(?=\n  // плавное появление)|\n  // відгуки: карусель.*?(?=\n  // плав)", '', rest, flags=re.S)
+        t = B.common(head + '</head>' + rest, l, path.strip('/'), '../../' if art else '../')
+        t = B.one(t, B.CSS + '</style>', B.CSS + CSS + '</style>')
+        B.wr(f'{l["pre"]}{path}index.html', t)
+
+def footer_articles(): return [BY[s] for s in FOOT]
+
+def rel_block(lang, s, up, n=4):
+    """Статьи по теме на странице услуги s: сначала те, где эта услуга главная."""
+    x = sorted((a for a in ARTICLES if s in a['services']), key=lambda a: a['services'].index(s))[:n]
+    links = ''.join(f'<a class="k-more" href="{up}blog/{a["slug"]}/">{a[lang]["title"]}</a>' for a in x)
+    return f'<div class="rel b-rel"><b>{BLOG[lang]["rel"]}</b><div>{links}</div></div>' if x else ''
+
+def llms(B):
+    """Раздел блога в llms.txt, перед контактами."""
+    t = re.sub(r'\n## Блог.*?(?=\n## Контакты)', '', B.rd('llms.txt'), flags=re.S)
+    out = ''
+    for lang, head in (('ru', 'Блог'), ('uk', 'Блог українською')):
+        u = B.SITE + B.L[lang]['pre'] + 'blog/'
+        out += f'\n## {head}\n- [{BLOG[lang]["h1"]}]({u})\n' + ''.join(f'- [{a[lang]["h1"]}]({u}{a["slug"]}/): {a[lang]["card"]}\n' for a in ARTICLES)
+    B.wr('llms.txt', B.one(t, '\n## Контакты', out + '\n## Контакты'))
+
+def sitemap_items():
+    return [('blog/', max(a.get('updated', a['date']) for a in ARTICLES))] + [(f'blog/{a["slug"]}/', a.get('updated', a['date'])) for a in ARTICLES]

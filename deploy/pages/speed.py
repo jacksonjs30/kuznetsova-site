@@ -3,7 +3,7 @@
 
 Запуск из папки сайта:  python3 deploy/pages/speed.py
 build.py запускает его сам в конце. Повторный запуск безопасен.
-Делает на всех 16 страницах:
+Делает на всех страницах:
   1. Фото в <img> -> WebP нескольких размеров (img/w/<имя>-<ширина>.webp) и srcset,
      браузер телефона берёт маленький файл. Скриншоты отзывов -> WebP того же размера.
      Ссылки на полные отзывы, превью ссылок og/ и разметка schema.org не меняются.
@@ -105,7 +105,8 @@ def page(path):
 def run():
     webp(os.path.join(ROOT, 'img', 'group-bg.jpg'), os.path.join(ROOT, 'img', 'w', 'group-bg-1600.webp'), 1600, q=70)
     pages = sorted(glob.glob(os.path.join(ROOT, 'index.html')) + glob.glob(os.path.join(ROOT, '*', 'index.html'))
-                   + glob.glob(os.path.join(ROOT, 'ua', '*', 'index.html')))
+                   + glob.glob(os.path.join(ROOT, 'ua', '*', 'index.html'))
+                   + glob.glob(os.path.join(ROOT, 'blog', '*', 'index.html')) + glob.glob(os.path.join(ROOT, 'ua', 'blog', '*', 'index.html')))
     pages = [p for p in pages if '/deploy/' not in p and '/og/' not in p]
     changed = [os.path.relpath(p, ROOT) for p in pages if page(p)]
     print('скорость:', len(pages), 'страниц,', len(changed), 'изменено')
