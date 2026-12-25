@@ -12,10 +12,11 @@ build.py запускает его сам в конце. Повторный за
 Внешний вид не меняется: те же фото, кадрирование, шрифты.
 """
 import glob, os, re
-from PIL import Image
+from PIL import Image, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-WIDTHS = (480, 640, 800)          # плюс исходная ширина фото, если она больше
+WIDTHS = (480, 640, 800, 1000)    # не шире исходного фото
+LIMIT = {480: 24, 640: 36, 800: 48, 1000: 64}  # потолок веса, КБ: качество снижается, пока файл не уложится
 Q = 74
 SIZES = '(max-width: 720px) calc(100vw - 48px), 530px'
 FONT_MARK = '<!-- шрифты: deploy/pages/speed.py -->'
@@ -36,7 +37,14 @@ def webp(src, dst, width=None, q=Q):
     im = Image.open(src).convert('RGB')
     if width and im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
-    im.save(dst, 'WEBP', quality=q, method=6)
+    top = LIMIT.get(width) or (LIMIT[1000] if width and width < 1000 else None)
+    if not top:
+        return im.save(dst, 'WEBP', quality=q, method=6)
+    # пёстрые кадры (трава, ткань): чуть смягчаем мелкую рябь, она весит больше всего
+    for pic, qs in ((im, (q, 66, 58)), (im.filter(ImageFilter.GaussianBlur(.6)), (62, 54, 46, 40))):
+        for x in qs:
+            pic.save(dst, 'WEBP', quality=x, method=4)
+            if os.path.getsize(dst) <= top * 1024: return
 
 
 def photo_set(name):
@@ -44,7 +52,7 @@ def photo_set(name):
     src = os.path.join(ROOT, 'img', name + '.jpg')
     w0 = Image.open(src).width
     out = []
-    for w in sorted({w for w in WIDTHS if w < w0} | {w0}):
+    for w in sorted({w for w in WIDTHS if w <= w0 and not (w > 800 and name.startswith('retrit'))} | ({w0} if w0 < WIDTHS[-1] else set())):
         rel = f'w/{name}-{w}.webp'
         webp(src, os.path.join(ROOT, 'img', rel), w)
         out.append((rel, w))

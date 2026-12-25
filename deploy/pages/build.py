@@ -87,9 +87,9 @@ MARK = '/* страницы услуг:'
 THEME = '<!--theme--><style>' + re.sub(r'\s*\n\s*', '', re.sub(r'/\*.*?\*/', '', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'theme.css'), encoding='utf-8').read(), flags=re.S)) + '</style><!--/theme-->\n'
 FOOT = {
  'ru': dict(about='Помогаю услышать себя и выйти из круга, в котором всё повторяется. Онлайн, на русском и украинском.', ig='Мой Instagram', blog='Блог', all='Все статьи',
-   go='Познакомимся?', gop='30 минут онлайн. Просто поговорим, бесплатно и без обязательств.', me='Обо мне', care='Материалы сайта не заменяют консультацию врача или психотерапевта.'),
+   go='Познакомимся?', gop='30 минут онлайн. Просто поговорим, бесплатно и без обязательств.', me='Обо мне', care='Консультации психолога онлайн'),
  'uk': dict(about='Допомагаю почути себе і вийти з кола, у якому все повторюється. Онлайн, українською та російською.', ig='Мій Instagram', blog='Блог', all='Усі статті',
-   go='Познайомимося?', gop='30 хвилин онлайн. Просто поговоримо, безкоштовно і без зобов’язань.', me='Про мене', care='Матеріали сайту не замінюють консультацію лікаря чи психотерапевта.'),
+   go='Познайомимося?', gop='30 хвилин онлайн. Просто поговоримо, безкоштовно і без зобов’язань.', me='Про мене', care='Консультації психолога онлайн'),
 }
 
 def ic(n): return f'<svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#{n}"/></svg>'
@@ -260,11 +260,7 @@ SIZE = {}
 def size(n):
     if n not in SIZE:
         from PIL import Image
-        src, dst = f'{ROOT}/img/{n}.jpg', f'{ROOT}/img/w/{n}.webp'
-        if not os.path.exists(dst):
-            os.makedirs(os.path.dirname(dst), exist_ok=True)
-            im = Image.open(src).convert('RGB'); im.thumbnail((900, 1200)); im.save(dst, quality=80, method=6)
-        SIZE[n] = Image.open(dst).size
+        SIZE[n] = Image.open(f'{ROOT}/img/{n}.jpg').size
     return SIZE[n]
 
 def body(l, s, d):
