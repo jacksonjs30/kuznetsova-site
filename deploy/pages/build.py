@@ -235,6 +235,24 @@ def schema(tpl, l, lang, s, d):
     if s == 'retrit': out[3].pop('areaServed')
     return json.dumps({'@context': 'https://schema.org', '@graph': out}, ensure_ascii=False, separators=(',', ':'))
 
+# что на фото: подпись alt (рус., укр.), имя = файл img/<имя>.jpg
+ALT = {
+    'psiholog-ekaterina-kuznecova-konsultaciya': ('Психолог Екатерина Кузнецова на диване с блокнотом и ручкой', 'Психолог Катерина Кузнецова на дивані з блокнотом і ручкою'),
+    'psiholog-ekaterina-kuznecova-onlajn': ('Екатерина Кузнецова ведёт онлайн-консультацию за ноутбуком', 'Катерина Кузнецова веде онлайн-консультацію за ноутбуком'),
+    'psiholog-ekaterina-kuznecova-kreslo': ('Психолог Екатерина Кузнецова делает записи в блокноте', 'Психолог Катерина Кузнецова робить записи в блокноті'),
+    'psiholog-ekaterina-kuznecova-za-stolom': ('Психолог Екатерина Кузнецова за столом с блокнотом и кофе', 'Психолог Катерина Кузнецова за столом із блокнотом і кавою'),
+    'psiholog-ekaterina-kuznecova-razgovor': ('Екатерина Кузнецова, психолог, внимательно слушает', 'Катерина Кузнецова, психолог, уважно слухає'),
+    'psiholog-ekaterina-kuznecova-kofejnya': ('Психолог Екатерина Кузнецова в кафе с блокнотом', 'Психолог Катерина Кузнецова в кафе з блокнотом'),
+    'psiholog-ekaterina-kuznecova-kniga': ('Екатерина Кузнецова читает книгу за столиком кафе', 'Катерина Кузнецова читає книжку за столиком кафе'),
+    'psiholog-ekaterina-kuznecova-latte': ('Психолог Екатерина Кузнецова за столиком с чашкой латте', 'Психолог Катерина Кузнецова за столиком із чашкою лате'),
+    'psiholog-ekaterina-kuznecova-terrasa': ('Екатерина Кузнецова, психолог и наставник, на террасе кафе', 'Катерина Кузнецова, психолог і наставниця, на терасі кафе'),
+    'psiholog-ekaterina-kuznecova-divan': ('Психолог Екатерина Кузнецова с ноутбуком на диване', 'Психолог Катерина Кузнецова з ноутбуком на дивані'),
+    'psiholog-ekaterina-kuznecova-vzglyad': ('Психолог Екатерина Кузнецова за рабочим столом с ноутбуком', 'Психолог Катерина Кузнецова за робочим столом із ноутбуком'),
+    'psiholog-ekaterina-kuznecova-solnce': ('Психолог Екатерина Кузнецова в солнечном свете', 'Психолог Катерина Кузнецова в сонячному світлі'),
+    'psiholog-ekaterina-kuznecova-zapisi': ('Екатерина Кузнецова готовится к консультации и пишет в блокноте', 'Катерина Кузнецова готується до консультації та пише в блокноті'),
+    'retrit-majami-meditaciya': ('Ретрит в Майами: медитация на природе', 'Ретрит у Маямі: медитація на природі'),
+    'retrit-majami-praktika': ('Участницы ретрита в Майами на практике у воды', 'Учасниці ретриту в Маямі на практиці біля води'),
+}
 def img(l, pic, alt, size, extra):
     n, pos = pic
     return f'<img src="{l["img"]}w/{n}.webp" alt="{alt}" width="{size[0]}" height="{size[1]}" style="object-position:{pos}" {extra}>'
@@ -256,7 +274,7 @@ def body(l, s, d):
     b2 = f'<button class="btn" type="button" data-book="{d["book"]}">{cta or l["free"]}</button>'
     alt1 = d.get('alt1') or f'{l["alt"]}: {d["menu"][0].lower() + d["menu"][1:]}'
     if s == 'retrit': alt1 = 'Ретрит в Майами: медитация на природе' if l['pre'] == '' else 'Ретрит у Маямі: медитація на природі'
-    alt2 = ('Участницы ретрита на практике у воды' if l['pre'] == '' else 'Учасниці ретриту на практиці біля води') if s == 'retrit' else l['name']
+    alt2 = ALT[d['pic2'][0]][l['pre'] != '']
     tag = (l['name'], l['tag'])
     if s == 'retrit': tag = ('Ретрит в Майами', 'Форт-Лодердейл') if l['pre'] == '' else ('Ретрит у Маямі', 'Форт-Лодердейл')
     wa = 'https://wa.me/380503583550?text=' + quote(l['hello'] + d['book'][0].lower() + d['book'][1:], safe='')
@@ -380,15 +398,16 @@ def build(lang):
 
 def sitemap():
     u = []
+    pics = lambda p: ''.join(f'    <image:image><image:loc>{SITE}{x}</image:loc></image:image>\n' for x in dict.fromkeys(re.findall(r'<img[^>]* src="(?:\.\./)*(img/w/(?:psiholog|retrit)[^"]+)"', rd(p + 'index.html'))))
     for s, day in [('', DATE)] + [(x + '/', DATE) for x in ORDER if x != 'meditacii'] + blog.sitemap_items():
         alt = ''.join(f'    <xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{p}{s}"/>\n' for h, p in (('ru', ''), ('uk', 'ua/'), ('x-default', '')))
-        for p in ('', 'ua/'): u.append(f'  <url>\n    <loc>{SITE}{p}{s}</loc>\n    <lastmod>{day}</lastmod>\n{alt}  </url>\n')
-    wr('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(u) + '</urlset>\n')
+        for p in ('', 'ua/'): u.append(f'  <url>\n    <loc>{SITE}{p}{s}</loc>\n    <lastmod>{day}</lastmod>\n{alt}{pics(p + s)}  </url>\n')
+    wr('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(u) + '</urlset>\n')
 
 for lang in ('ru', 'uk'): old_pages(lang)
 for lang in ('ru', 'uk'): build(lang)
 for lang in ('ru', 'uk'): blog.build(sys.modules[__name__], lang)
 blog.llms(sys.modules[__name__])
-sitemap()
 import speed; speed.THEME = THEME; speed.run()  # лёгкие картинки и шрифты (deploy/pages/speed.py)
+sitemap()  # после speed: в карте адреса фото со страниц
 print('готово')

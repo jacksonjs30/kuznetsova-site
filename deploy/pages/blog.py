@@ -147,7 +147,7 @@ def block(B, l, a, x):
 
 def article_body(B, lang, l, art):
     a, b, up = art[lang], BLOG[lang], '../../'
-    pic = B.img(dict(l, img='../' + l['img']), art['pic'], b['author'], B.size(art['pic'][0]), 'fetchpriority="high"')
+    pic = B.img(dict(l, img='../' + l['img']), art['pic'], B.ALT[art['pic'][0]][lang == 'uk'], B.size(art['pic'][0]), 'fetchpriority="high"')
     wa = 'https://wa.me/380503583550?text=' + quote(l['hello'] + a['book'][0].lower() + a['book'][1:], safe='')
     br = lambda n: f'<svg class="svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#b-{n.lower()}"/></svg> {n}'
     toc = ''.join(f'<a href="#{x[1]}">{x[2]}</a>' for x in a['body'] if x[0] == 'h')
@@ -218,12 +218,12 @@ def article_body(B, lang, l, art):
 
 def list_body(B, lang, l):
     b = BLOG[lang]; nl = '\n'
-    pic = B.img(l, ('kate-cafe', '50% 20%'), b['author'], B.size('kate-cafe'), 'fetchpriority="high"')
+    pic = B.img(l, ('psiholog-ekaterina-kuznecova-kniga', '50% 30%'), B.ALT['psiholog-ekaterina-kuznecova-kniga'][lang == 'uk'], B.size('psiholog-ekaterina-kuznecova-kniga'), 'fetchpriority="high"')
     def card(s):
         a = BY[s][lang]
         return f'      <a class="b-card" href="{s}/"><h3>{a["h1"]}</h3><p>{a["card"]}</p><span class="k-more"><span>{b["read"]} {B.ic("i-arrow-right")}</span></span>{mins(B, a, b)}</a>'
     tags = ''.join(f'<a href="#t{i + 1}">{n[lang]}</a>' for i, (_, n, _) in enumerate(TOPICS))
-    wide = B.img(l, ('retreat-wide', '50% 60%'), WIDE[lang], B.size('retreat-wide'), 'decoding="async"')
+    wide = B.img(l, ('retrit-majami-krug', '50% 60%'), WIDE[lang], B.size('retrit-majami-krug'), 'decoding="async"')
     groups = nl.join(f'''    <section class="b-topic" id="t{i + 1}">
       <h2>{B.ic(icon)}{n[lang]}</h2>
       <div class="b-list">
