@@ -14,7 +14,7 @@ import texts_ru, texts_uk, blog
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITE = 'https://psykate.com.ua/'
-DATE = '2026-12-24'
+DATE = '2026-12-25'
 ORDER = ['konsultaciya', 'psiholog-dlya-pary', 'semejnye-rasstanovki', 'psiholog-vygoranie',
          'meditacii', 'master-gruppa', 'retrit', 'nastavnichestvo']
 ANCHOR = {'psiholog-dlya-pary': '#svc-partner', 'semejnye-rasstanovki': '#svc-family',

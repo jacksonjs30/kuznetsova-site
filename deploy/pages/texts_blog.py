@@ -57,7 +57,7 @@ BLOG = {'ru': {'menu': 'Блог',
         'care': 'Стаття дає загальну інформацію і не замінює консультацію лікаря чи психотерапевта.'}}
 
 ARTICLES = [{'slug': 'rasstanovki-po-hellingeru', 'nocare': True,
-  'date': '2026-12-24',
+  'date': '2026-12-24', 'updated': '2026-12-25',
   'services': ('semejnye-rasstanovki',),
   'pic': ('kate-sofa', '50% 25%'),
   'ru': {'title': 'Расстановки по Хеллингеру: что это и как проходят',
