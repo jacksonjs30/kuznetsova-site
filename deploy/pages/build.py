@@ -10,7 +10,7 @@
 import html, json, os, re, sys
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import texts_ru, texts_uk, blog
+import texts_ru, texts_uk, blog, reels
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITE = 'https://psykate.com.ua/'
@@ -192,7 +192,7 @@ def common(t, l, cur, up):
 def old_pages(lang):
     l = L[lang]; pre = l['pre']
     # главная
-    p = pre + 'index.html'; t = common(rd(p), l, None, '')
+    p = pre + 'index.html'; t = common(reels.strip(rd(p)), l, None, '')  # видео возвращаем в конце
     for s, a in ANCHOR.items(): t = t.replace(f'"{SITE}{pre}{a}"', f'"{SITE}{pre}{s}/"')
     def link(s, txt=None): return f'<a class="k-more" href="{s}/">{txt or l["detail"]} {ic("i-arrow-right")}</a>'
     def add(t, sec, s):
@@ -208,7 +208,7 @@ def old_pages(lang):
     if '<div class="calm">' in t and 'class="k-more" href="psiholog-vygoranie/"' not in t:
         i = t.index('<div class="calm">'); j = t.index('</div>', i)
         t = t[:j].rstrip() + '\n      ' + link('psiholog-vygoranie', l['burn']) + '\n    ' + t[j:]
-    wr(p, t)
+    wr(p, reels.put(t, lang, ic))
     # личная консультация
     p = pre + 'konsultaciya/index.html'; t = common(rd(p), l, 'konsultaciya', '../')
     for s, a in ANCHOR.items(): t = t.replace(f'"{SITE}{pre}{a}"', f'"{SITE}{pre}{s}/"')
