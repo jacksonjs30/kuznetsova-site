@@ -18,15 +18,8 @@ FOOT = {
 }
 MONTHS = {'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(),
           'uk': 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня'.split()}
-# первый экран блога: с чем человек пришёл -> статья, короткое название
-START = {
- 'ru': ('С чем вы сегодня?', [('Отдыхала, а сил всё равно нет', 'emocionalnoe-vygoranie', 'Эмоциональное выгорание'),
-   ('Звонит мама, и я снова оправдываюсь', 'separaciya-ot-roditelej', 'Сепарация от родителей'),
-   ('Живём рядом, как соседи', 'krizis-v-otnosheniyah', 'Кризис в отношениях')]),
- 'uk': ('З чим ви сьогодні?', [('Відпочивала, а сил усе одно немає', 'emocionalnoe-vygoranie', 'Емоційне вигорання'),
-   ('Телефонує мама, і я знову виправдовуюся', 'separaciya-ot-roditelej', 'Сепарація від батьків'),
-   ('Живемо поруч, як сусіди', 'krizis-v-otnosheniyah', 'Криза у стосунках')]),
-}
+# широкое фото на первом экране блога
+WIDE = {'ru': 'Практика в кругу на ретрите Екатерины Кузнецовой', 'uk': 'Практика в колі на ретриті Катерини Кузнецової'}
 CSS = '''/* блог (deploy/pages/blog.py) */
 .b-hero .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
 .b-hero h1{font-size:clamp(34px,4.3vw,60px);line-height:1.06}
@@ -39,16 +32,15 @@ CSS = '''/* блог (deploy/pages/blog.py) */
 .b-hero+.band{padding-top:clamp(36px,4vw,56px)}
 @media(min-width:901px){.b-hero .pic{align-self:stretch}.b-hero .photo{height:100%;min-height:430px;aspect-ratio:auto}.b-hero .photo img{height:100%;object-fit:cover}.b-hero .hero-name{padding-top:0}}
 .b-list-hero .lead{text-wrap:pretty}
-.b-start{margin-top:34px}
-.b-start>b{display:block;font:500 24px/1.2 var(--serif);color:var(--head);margin-bottom:14px}
-.b-start a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 18px;padding:15px 24px;border-radius:20px;background:#fff;box-shadow:var(--shadow);color:var(--ink);text-decoration:none;transition:transform .3s}
-.b-start a+a{margin-top:10px}
-.b-start a:hover{transform:translateX(4px)}
-.b-start a span{font:500 19px/1.3 var(--serif);color:var(--head)}
-.b-start a small{grid-row:2;font-size:14.5px;color:var(--mut)}
-.b-start .svg{grid-column:2;grid-row:1/3;width:20px;height:20px;color:var(--main)}
-.b-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:26px;font-size:15px;color:var(--ivmut)}
-.b-meta b{color:var(--champ);font-weight:600}
+.b-wide{margin-top:34px;border-radius:28px;overflow:hidden}
+.b-wide img{display:block;width:100%;height:auto;aspect-ratio:35/18;object-fit:cover}
+.b-meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
+.b-meta img{display:none;width:60px;height:60px;border-radius:50%;object-fit:cover;margin-right:-8px}
+.b-by b{display:block;font:500 21px/1.25 var(--serif);color:var(--head)}
+.b-by span{display:block;margin-top:3px;font-size:16px;line-height:1.4;font-weight:500;color:var(--main)}
+.b-min{display:inline-flex;align-items:center;gap:7px;flex:none;padding:8px 14px 8px 11px;border-radius:99px;background:#EADCCB;color:var(--main);font-size:15px;line-height:1.2;font-weight:600;white-space:nowrap}
+.b-min svg{width:17px;height:17px;flex:none}
+@media(max-width:900px){.b-meta img{display:block}}
 .kicker a{color:inherit;text-decoration:none}.kicker a:hover{text-decoration:underline;text-underline-offset:5px}
 .b-art .wrap{max-width:820px}
 .b-short{padding:28px 30px;border-radius:24px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);font-size:19px;line-height:1.6}
@@ -86,7 +78,7 @@ CSS = '''/* блог (deploy/pages/blog.py) */
 .b-card h3{font:500 clamp(21px,1.8vw,25px)/1.25 var(--serif);color:var(--head);margin:0}
 .b-card p{margin:14px 0 0;color:var(--mut);line-height:1.55}
 .b-card .k-more{margin-top:auto;padding-top:22px;justify-content:space-between;width:100%}
-.b-card .k-more small{font-size:14px;font-weight:400;color:var(--mut)}
+.b-card .b-min{order:-1;align-self:flex-start;margin-bottom:18px;font-size:14px;background:var(--sand);padding:7px 12px 7px 10px}
 .b-card .k-more span{display:inline-flex;align-items:center;gap:8px}
 .askcard{display:none}
 @media(min-width:1101px){.b-art{overflow:clip}.b-art .wrap{max-width:1210px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:0 64px}
@@ -135,6 +127,11 @@ def words(B, a):
 
 def minutes(B, a): return max(1, round(words(B, a) / 170))
 
+def mins(B, a, b):
+    """Плашка «4 мин чтения» с часами."""
+    return ('<small class="b-min"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            f'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{minutes(B, a)} {b["minutes"]}</small>')
+
 def deeper(t, n):
     """Сдвигает относительные пути шаблона konsultaciya на n папок глубже."""
     return re.sub(r'(?<![./\w])\.\./', '../' * (n + 1), t)
@@ -172,7 +169,7 @@ def article_body(B, lang, l, art):
       <div class="photo">{pic}</div>
     </div>
     <div class="hero-text">
-      <div class="b-meta"><span><b>{b["author"]}</b>, {b["role"]}</span><time datetime="{art["date"]}">{day(lang, art["date"])}</time><span>{minutes(B, a)} {b["minutes"]}</span></div>
+      <div class="b-meta"><img src="../{l["img"]}w/kate-face.webp" alt="" width="60" height="60" loading="lazy" decoding="async"><span class="b-by"><b>{b["author"]}</b> <span>{b["role"][0].upper() + b["role"][1:]}</span></span>{mins(B, a, b)}</div>
       <div class="b-short"><b>{b["short"]}</b>{a["short"]}</div>
     </div>
   </div>
@@ -189,7 +186,7 @@ def article_body(B, lang, l, art):
 {J('      ' + block(B, l, a, x) for x in a["body"])}
     </div>
     <div class="rel"><b>{b["svc"]}</b><div>{"".join(f'<a class="k-more" href="{up}{x}/">{B.label(l, x)} {B.ic("i-arrow-right")}</a>' for x in art["services"])}</div></div>
-    <p class="b-src">{b["care"]}</p>
+    <p class="b-src">{b["published"]} <time datetime="{art["date"]}">{day(lang, art["date"])}</time>. {b["care"]}</p>
     </div>
   </div>
 </article>
@@ -224,9 +221,9 @@ def list_body(B, lang, l):
     pic = B.img(l, ('kate-cafe', '50% 20%'), b['author'], B.size('kate-cafe'), 'fetchpriority="high"')
     def card(s):
         a = BY[s][lang]
-        return f'      <a class="b-card" href="{s}/"><h3>{a["h1"]}</h3><p>{a["card"]}</p><span class="k-more"><span>{b["read"]} {B.ic("i-arrow-right")}</span><small>{minutes(B, a)} {b["minutes"]}</small></span></a>'
+        return f'      <a class="b-card" href="{s}/"><h3>{a["h1"]}</h3><p>{a["card"]}</p><span class="k-more"><span>{b["read"]} {B.ic("i-arrow-right")}</span></span>{mins(B, a, b)}</a>'
     tags = ''.join(f'<a href="#t{i + 1}">{n[lang]}</a>' for i, (_, n, _) in enumerate(TOPICS))
-    start = ''.join(f'<a href="{s}/"><span>{q}</span><small>{n}</small>{B.ic("i-arrow-right")}</a>' for q, s, n in START[lang][1])
+    wide = B.img(l, ('retreat-wide', '50% 60%'), WIDE[lang], B.size('retreat-wide'), 'decoding="async"')
     groups = nl.join(f'''    <section class="b-topic" id="t{i + 1}">
       <h2>{B.ic(icon)}{n[lang]}</h2>
       <div class="b-list">
@@ -247,7 +244,7 @@ def list_body(B, lang, l):
     <div class="hero-text">
       <p class="lead">{b["lead"]}</p>
       <nav class="b-tags" aria-label="{b["topics"]}">{tags}</nav>
-      <div class="b-start"><b>{START[lang][0]}</b>{start}</div>
+      <div class="b-wide">{wide}</div>
     </div>
   </div>
 </section>
