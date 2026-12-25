@@ -186,7 +186,7 @@ def article_body(B, lang, l, art):
 {J('      ' + block(B, l, a, x) for x in a["body"])}
     </div>
     <div class="rel"><b>{b["svc"]}</b><div>{"".join(f'<a class="k-more" href="{up}{x}/">{B.label(l, x)} {B.ic("i-arrow-right")}</a>' for x in art["services"])}</div></div>
-    <p class="b-src">{b["published"]} <time datetime="{art["date"]}">{day(lang, art["date"])}</time>. {b["care"]}</p>
+    <p class="b-src">{b["published"]} <time datetime="{art["date"]}">{day(lang, art["date"])}</time>{"" if art.get("nocare") else ". " + b["care"]}</p>
     </div>
   </div>
 </article>
